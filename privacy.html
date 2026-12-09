@@ -22,19 +22,22 @@
 
 <main class="doc">
   <h1>Privacy</h1>
-  <p class="doc-date">Last updated 24 November 2026</p>
+  <p class="doc-date">Last updated 9 December 2026</p>
+
+  <h2>Data controller</h2>
+  <p>Portside and getportside.com are operated by <strong>Graph Knowledge S.R.L.</strong>, a company registered in Romania (registered office: București, Sectorul 6, Drumul Taberei, Nr. 92, Bl. C7, Scara F, Etaj 1, Ap. 203; trade registry no. J2026051167004; unique registration code (CUI) 55471021), which acts as the data controller for the personal data described below.</p>
 
   <h2>This website</h2>
-  <p>getportside.com sets no first-party cookies and runs no analytics or ad tracking.</p>
-  <p>To power checkout on the landing page, this site loads Paddle’s script (Paddle.js) from cdn.paddle.com. When you buy Portside, checkout is handled by Paddle, our merchant of record. Paddle processes your payment details under <a href="https://www.paddle.com/legal/privacy">Paddle’s privacy policy</a>; we never see your card number. We receive your email address and transaction ID so we can create your Portside account and help you later.</p>
+  <p>getportside.com sets no first-party cookies, loads no third-party scripts, and runs no analytics or ad tracking.</p>
+  <p>When you buy Portside, checkout is handled on Stripe’s hosted checkout page by Stripe, our payments partner and merchant of record. Stripe processes your payment details under <a href="https://stripe.com/privacy">Stripe’s privacy policy</a>; we never see or store your card number. We receive your email address and Stripe order reference so we can create your Portside account and help you later.</p>
 
   <h2>The app</h2>
   <p>Portside has no telemetry and no analytics. It never sends your files, file names, folders, or usage anywhere.</p>
-  <p>During the trial, Portside does not contact the license server unless you ask to sign in or reset a password. Once licensed, Portside communicates with license.getportside.com (hosted on Cloudflare Workers and D1) to let you sign in, reset your password, and run a weekly license check that keeps one license active on one Mac at a time. That service stores your email address, a salted verifier derived from your client-side password prehash (never a plaintext password), your Paddle order references, scrambled hashes of your Mac’s hardware UUID (never your serial number), license timestamps, and short-lived IP and account timestamps used only for rate limiting.</p>
+  <p>During the trial, Portside does not contact the license server unless you ask to sign in or reset a password. Once licensed, Portside communicates with license.getportside.com (hosted on Cloudflare Workers and D1) to let you sign in, reset your password, and run a weekly license check that keeps one license active on one Mac at a time. That service stores your email address, a salted verifier derived from your client-side password prehash (never a plaintext password), your Stripe order references, scrambled hashes of your Mac’s hardware UUID (never your serial number), license timestamps, and short-lived IP and account timestamps used only for rate limiting.</p>
   <p>Account setup and password-reset emails are sent from license@getportside.com through Resend. After you grant permission (or click Check for Updates…), update checks read the feed on getportside.com and download releases you approve from GitHub. Anything you run in the built-in terminal or transfer over SFTP or SMB is your own traffic, initiated by you.</p>
 
   <h2>Email</h2>
-  <p>If you write to <a href="mailto:support@getportside.com">support@getportside.com</a>, we use your address to reply and for nothing else.</p>
+  <p>If you write to <a href="mailto:support@getportside.com">support@getportside.com</a> for support or privacy and data-deletion requests, we use your address to handle your request and for nothing else.</p>
 </main>
 
 <footer class="footer">
@@ -44,7 +47,7 @@
       <a href="terms.html">Terms</a>
       <a href="refunds.html">Refunds</a>
     </div>
-    <p class="footer-copy">© 2026 Ilie Danila</p>
+    <p class="footer-copy">© 2026 Graph Knowledge S.R.L.</p>
   </div>
 </footer>
 

@@ -47,7 +47,7 @@
     </p>
     <div class="hero-ctas">
       <a class="btn btn--gold" href="https://github.com/iliedanila/getportside.com/releases/download/v0.6.2/Portside-0.6.2.dmg">Download free trial</a>
-      <a class="btn btn--ghost" href="#pricing">€14 once — see pricing</a>
+      <a class="btn btn--ghost" href="#pricing">€14 EUR once — see pricing</a>
     </div>
     <p class="hero-fine">7-day free trial, full app · One-time purchase · No subscription</p>
   </div>
@@ -221,17 +221,16 @@
 
     <div class="price-card">
       <p class="price-figure"><sup>€</sup>14</p>
-      <span class="price-unit">One-time purchase · plus tax where applicable</span>
+      <span class="price-unit">EUR · One-time purchase · plus tax where applicable</span>
       <ul class="price-includes">
         <li>The app, signed and notarized</li>
         <li>A personal license that moves with you, Mac to Mac</li>
         <li>Every update included, forever</li>
         <li>14-day refunds, no interrogation</li>
       </ul>
-      <button class="btn btn--gold" id="buy-portside" type="button">Buy Portside — €14</button>
-      <p class="price-mode">Test mode: this checkout runs against Paddle's sandbox — test cards only, no real charges. Live checkout arrives at launch.</p>
-      <p class="price-trial"><a href="https://github.com/iliedanila/getportside.com/releases/download/v0.6.2/Portside-0.6.2.dmg">Start the free 7-day trial today</a></p>
-      <p class="price-paddle">Checkout by Paddle — card, Apple&nbsp;Pay or PayPal, with VAT and receipts handled.</p>
+      <a class="btn btn--gold" href="https://github.com/iliedanila/getportside.com/releases/download/v0.6.2/Portside-0.6.2.dmg">Download free 7-day trial</a>
+      <p class="price-mode">Online checkout through Stripe is opening soon — try the full app free for 7 days in the meantime.</p>
+      <p class="price-checkout">Checkout is processed by Stripe as merchant of record — card, Apple&nbsp;Pay, Google&nbsp;Pay, or Link, with VAT, sales tax, and receipts handled.</p>
     </div>
 
     <p class="price-req">Requires macOS 26 (Tahoe) or later · Apple silicon</p>
@@ -263,7 +262,7 @@
       </details>
       <details>
         <summary>How do I activate after buying?</summary>
-        <p>Buying creates an account for your purchase email and sends a one-time set-password link from license@getportside.com; your Paddle receipt arrives separately. Open Portside and sign in with your email and password — there is no license key to copy. Need a fresh link later? Use “Forgot password?” in the app or write to <a href="mailto:support@getportside.com">support@getportside.com</a>.</p>
+        <p>Buying creates an account for your purchase email and sends a one-time set-password link from license@getportside.com; your Stripe receipt arrives separately. Open Portside and sign in with your email and password — there is no license key to copy. Need a fresh link later? Use “Forgot password?” in the app or write to <a href="mailto:support@getportside.com">support@getportside.com</a>.</p>
       </details>
       <details>
         <summary>Does Portside phone home?</summary>
@@ -294,21 +293,9 @@
       <a href="terms.html">Terms</a>
       <a href="refunds.html">Refunds</a>
     </div>
-    <p class="footer-copy">© 2026 Ilie Danila. Portside is a proprietary application. Third-party notices for SwiftTerm, Sparkle, and Apple’s SwiftNIO and Swift Crypto packages are included inside the app.</p>
+    <p class="footer-copy">© 2026 Graph Knowledge S.R.L. Portside is a proprietary application. Third-party notices for SwiftTerm, Sparkle, and Apple’s SwiftNIO and Swift Crypto packages are included inside the app.</p>
   </div>
 </footer>
 
-<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
-<script>
-  // SANDBOX checkout (rehearsal): the client token and price id are the
-  // sandbox account's, public by design. Go-live swaps exactly three
-  // things here: remove the Environment.set line, use the live client
-  // token, use the live price id — and delete the .price-mode note above.
-  Paddle.Environment.set("sandbox");
-  Paddle.Initialize({ token: "test_4e1c1b22bde12c4c57d20994d0d" });
-  document.getElementById("buy-portside").addEventListener("click", function () {
-    Paddle.Checkout.open({ items: [{ priceId: "pri_01kztpa6zg8pkgagzr57knswmz", quantity: 1 }] });
-  });
-</script>
 </body>
 </html>
