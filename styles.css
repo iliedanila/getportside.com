@@ -141,8 +141,7 @@ h2 {
 
 .btn--ghost { border-color: var(--sandline); color: var(--ink); background: transparent; }
 
-/* The rehearsal marker under the sandbox Buy button: quiet but plain.
-   Deleted at go-live together with the sandbox checkout values. */
+/* Status note beneath the pricing CTA until live Stripe checkout opens. */
 .price-mode {
   margin-top: 0.5rem;
   font-size: 0.82rem;
@@ -404,7 +403,7 @@ h2 {
 
 .price-trial { margin-top: 0.8rem; font-size: 0.9rem; }
 .price-trial a { color: var(--teal); }
-.price-paddle { margin-top: 1rem; font-size: 0.8rem; color: var(--ink-soft); }
+.price-checkout { margin-top: 1rem; font-size: 0.8rem; color: var(--ink-soft); }
 
 .price-req { text-align: center; margin-top: 1.6rem; font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.05em; color: var(--ink-soft); }
 
