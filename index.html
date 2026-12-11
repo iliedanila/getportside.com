@@ -7,7 +7,7 @@
   <meta name="description" content="Portside is a native two-pane file manager for macOS with a real built-in terminal and transfers that never overwrite without asking. One-time purchase.">
   <meta property="og:title" content="Portside — the two-pane file manager for macOS">
   <meta property="og:description" content="Two panes. A real terminal. No surprises. Native, keyboard-first, one-time purchase.">
-  <meta property="og:image" content="https://getportside.com/assets/icon.svg">
+  <meta property="og:image" content="https://getportside.com/assets/portside-light.png">
   <meta property="og:url" content="https://getportside.com/">
   <meta name="theme-color" content="#153e49">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -53,37 +53,30 @@
   </div>
 
   <div class="hero-sea">
-    <!-- Stylised rendering of the app window. Replace with a real screenshot before launch. -->
-    <div class="appwin" role="img" aria-label="The Portside window: two file panes side by side with a terminal panel underneath">
-      <div class="appwin-titlebar">
-        <span class="appwin-dot"></span><span class="appwin-dot"></span><span class="appwin-dot"></span>
-        <span class="appwin-title">Portside — ~/Projects</span>
-      </div>
-      <div class="appwin-panes">
-        <div class="appwin-pane">
-          <div class="appwin-path">~/Projects</div>
-          <div class="appwin-row appwin-row--dim"><span>..</span><span></span></div>
-          <div class="appwin-row appwin-row--dir"><span>Designs</span><span>—</span></div>
-          <div class="appwin-row appwin-row--dir appwin-row--sel"><span>Portside</span><span>—</span></div>
-          <div class="appwin-row appwin-row--dir"><span>Recordings</span><span>—</span></div>
-          <div class="appwin-row"><span>notes.md</span><span>4 KB</span></div>
-          <div class="appwin-row"><span>release.sh</span><span>2 KB</span></div>
-          <div class="appwin-status"><span>6 items</span><span>412 GB free</span></div>
-        </div>
-        <div class="appwin-pane">
-          <div class="appwin-path">/Volumes/Anchor</div>
-          <div class="appwin-row appwin-row--dim"><span>..</span><span></span></div>
-          <div class="appwin-row appwin-row--dir"><span>Backups</span><span>—</span></div>
-          <div class="appwin-row appwin-row--dir"><span>Site</span><span>—</span></div>
-          <div class="appwin-row"><span>mockups.zip</span><span>118 MB</span></div>
-          <div class="appwin-row"><span>icon.svg</span><span>6 KB</span></div>
-          <div class="appwin-status"><span>5 items</span><span>1.2 TB free</span></div>
+    <div class="showcase" aria-label="Portside window previews in Liquid Harbor light and Harbor Night dark themes">
+      <input class="showcase-input" type="radio" name="portside-theme" id="theme-light" checked>
+      <input class="showcase-input" type="radio" name="portside-theme" id="theme-dark">
+
+      <div class="showcase-controls">
+        <div class="showcase-toggle" role="group" aria-label="App theme preview">
+          <label class="showcase-pill" for="theme-light">
+            <span class="swatch swatch--light" aria-hidden="true"></span>
+            Liquid Harbor · Light
+          </label>
+          <label class="showcase-pill" for="theme-dark">
+            <span class="swatch swatch--dark" aria-hidden="true"></span>
+            Harbor Night · Dark
+          </label>
         </div>
       </div>
-      <div class="appwin-term">
-        <div class="appwin-term-line"><span class="appwin-prompt">~/Projects ❯</span> swift build</div>
-        <div class="appwin-term-line"><span class="appwin-ok">Build complete!</span> (12.4s)</div>
-        <div class="appwin-term-line"><span class="appwin-prompt">~/Projects ❯</span> <span class="appwin-caret"></span></div>
+
+      <div class="showcase-stage">
+        <figure class="showcase-frame showcase-frame--light">
+          <img src="assets/portside-light.png" width="2560" height="1600" alt="Portside in Liquid Harbor light theme showing a local folder beside an amber-badged SFTP server, tab strips, inset command bar, and F-key keycaps">
+        </figure>
+        <figure class="showcase-frame showcase-frame--dark">
+          <img src="assets/portside-dark.png" width="2560" height="1600" alt="Portside in Harbor Night dark theme showing dark ocean slate panes, a local folder beside an amber-badged SFTP server, tab strips, inset command bar, and F-key keycaps">
+        </figure>
       </div>
     </div>
   </div>
@@ -150,10 +143,16 @@
       in the output and it opens in your browser.
     </p>
     <div class="termwin" role="img" aria-label="Portside's terminal panel running a dev server and an ssh session">
-      <div class="appwin-term-line"><span class="appwin-prompt">~/Projects/site ❯</span> npm run dev</div>
-      <div class="appwin-term-line">&nbsp;&nbsp;➜&nbsp; Local: <span class="appwin-ok">http://localhost:5173/</span> &nbsp;— ⌘-click to open</div>
-      <div class="appwin-term-line"><span class="appwin-prompt">~/Projects/site ❯</span> ssh pier22</div>
-      <div class="appwin-term-line"><span class="appwin-prompt">pier22 ❯</span> <span class="appwin-caret"></span></div>
+      <div class="termwin-bar" aria-hidden="true">
+        <span class="termwin-pill">Terminal · zsh</span>
+        <span class="termwin-cwd">~/Projects/site</span>
+      </div>
+      <div class="termwin-body">
+        <div class="appwin-term-line"><span class="appwin-prompt">~/Projects/site ❯</span> npm run dev</div>
+        <div class="appwin-term-line">&nbsp;&nbsp;➜&nbsp; Local: <span class="appwin-ok">http://localhost:5173/</span> &nbsp;— ⌘-click to open</div>
+        <div class="appwin-term-line"><span class="appwin-prompt">~/Projects/site ❯</span> ssh pier22</div>
+        <div class="appwin-term-line"><span class="appwin-prompt">pier22 ❯</span> <span class="appwin-caret"></span></div>
+      </div>
     </div>
   </div>
 </section>
