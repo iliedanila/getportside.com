@@ -141,14 +141,6 @@ h2 {
 
 .btn--ghost { border-color: var(--sandline); color: var(--ink); background: transparent; }
 
-/* Status note beneath the pricing CTA until live Stripe checkout opens. */
-.price-mode {
-  margin-top: 0.5rem;
-  font-size: 0.82rem;
-  color: var(--ink-soft, #5b6b70);
-  opacity: 0.8;
-}
-
 .btn--gold[type="button"] { cursor: pointer; font: inherit; }
 .btn--ghost:hover { border-color: var(--teal); }
 
