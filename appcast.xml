@@ -3,26 +3,55 @@
     <channel>
         <title>Portside</title>
         <item>
-            <title>0.6.2</title>
-            <pubDate>Sat, 21 Nov 2026 18:58:44 +0000</pubDate>
-            <sparkle:version>0.6.2</sparkle:version>
-            <sparkle:shortVersionString>0.6.2</sparkle:shortVersionString>
+            <title>0.7.0</title>
+            <pubDate>Fri, 11 Dec 2026 23:40:40 +0000</pubDate>
+            <sparkle:version>0.7.0</sparkle:version>
+            <sparkle:shortVersionString>0.7.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <description><![CDATA[<!DOCTYPE html><html><body><pre style="font-family: -apple-system; white-space: pre-wrap">
 
-This maintenance release fixes two file-pane interaction bugs: double-clicking
-a row when several items are selected, and dragging files again after a drop
-completes.
+Portside 0.7.0 introduces the harmonized **Liquid Harbor** (Light) and
+**Harbor Night** (Dark) visual themes, updates licensing to use
+`license.getportside.com`, and hardens local and SFTP transfers, keyboard
+handling, and window close safety.
 
-### Fixes
+### Visual themes
 
-- Double-clicking a row now opens the item under the pointer even when multiple
-  rows are selected, including `..` after Select All. Double-clicking a column
-  header no longer opens a selected item.
-- Dragging files from a pane continues to start new drags after a completed
-  drop (including drops inside Portside and into other apps), instead of
-  falling back to selecting rows.
+- **Liquid Harbor (Light) and Harbor Night (Dark):** Matte paper-and-mist
+  Light and deep slate Dark palettes, unified hidden-titlebar header, framed
+  dual pane cards, sea-teal global accent color, clear active pane borders, warm
+  amber SFTP headers, badges, and remote folder icons, appearance-reactive file
+  table and embedded terminal palettes, tactile F2–F8 keycap buttons capped for
+  wide 6K displays, and unified overlay dialog styling.
+- Terminal panel height clamping reserves 330pt for the unified header, panes,
+  command bar, and keycap strip so the file panes keep visible row space at
+  the 820×540 minimum window size when the terminal opens.
+
+### Licensing and account updates
+
+- Updated license activation, weekly check-ins, and password resets to use
+  `license.getportside.com`, added a Forgot Password flow to the sign-in sheet,
+  wired the Help menu support and legal links, and updated the About window's
+  copyright to Graph Knowledge S.R.L.
+- Hardened Keychain storage handling (locking truthfully on read, version, or
+  corruption errors rather than minting a fresh trial) and guarded concurrent
+  background check-ins against active sign-in attempts.
+
+### Transfers, terminal, and window reliability
+
+- SFTP downloads preserve the server file's modification time (best effort) and
+  permission bits (narrowed by your umask); SFTP uploads pass the local file's
+  permission bits (narrowed by the server's umask) and get the upload time as
+  their modification time. Also added guarded non-APFS rename and overwrite
+  fallbacks, enforced case-collision refusal for colliding sibling names,
+  restored trashed items under their original filenames, and made `⌘Z`
+  (Undo Move to Trash) follow the key labelled Z on QWERTZ, AZERTY, and Dvorak
+  layouts.
+- Strengthened embedded terminal folder-sync validation and teardown cleanup,
+  guarded window closing (`⌘W`) and app quit while operations or dialogs are
+  open, and limited Quick View on SFTP tabs to regular files up to 25 MB
+  (copy a larger remote file to a local folder to view it).
 
 ### Known limitations
 
@@ -32,9 +61,16 @@ completes.
   Invalid or excessively expensive expressions stop with an editable error.
 - Search is unavailable on SFTP tabs while recursive remote search is deferred.
   Typing directly in an SFTP pane still filters its current folder.
+- Quick View on SFTP tabs is limited to regular files up to 25 MB; copy larger
+  remote files to a local folder to view them.
+- On drives without APFS's one-step swap (such as Mac OS Extended, exFAT,
+  FAT32, NFS, and SMB), Overwrite first moves the existing item aside, so its
+  name is briefly empty. If Portside crashes or the drive is unplugged at
+  that moment, both items stay under hidden names (`⇧⌘.` shows them), and
+  Portside does not clean them up automatically.
 </pre></body></html>
 ]]></description>
-            <enclosure url="https://github.com/iliedanila/getportside.com/releases/download/v0.6.2/Portside-0.6.2.dmg" length="4816957" type="application/octet-stream" sparkle:edSignature="h2Jr2Otn2+CUK4lS2Sx5xckP8DONhl/Jr/mkmb4wUHbVGqucN99X0d+3B5d0LnyGfOC739pFLYtLdJY5prD8Ag=="/>
+            <enclosure url="https://github.com/iliedanila/getportside.com/releases/download/v0.7.0/Portside-0.7.0.dmg" length="5075825" type="application/octet-stream" sparkle:edSignature="c/u6vouaE9l9MpxBUsoTc1S5uulzXH/KVI1O++mRnm44OjTOJvBcsAb5VaY2FNqWofoKK9QQdGQu0/xDv3gsCQ=="/>
         </item>
     </channel>
 </rss>
