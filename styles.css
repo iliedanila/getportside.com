@@ -160,7 +160,7 @@ h2 {
 
 .kbd-hint { font-family: var(--mono); font-size: 0.85em; opacity: 0.75; }
 
-/* ---------- hero: Liquid Harbor & Harbor Night ---------- */
+/* ---------- hero: Light & Harbor Night ---------- */
 
 .hero {
   position: relative;
@@ -291,8 +291,8 @@ h2 {
 }
 
 .swatch--light {
-  background: var(--paper);
-  border: 1.5px solid var(--teal);
+  background: #e6e8eb;
+  border: 1.5px solid #2c64cc;
 }
 
 .swatch--dark {
