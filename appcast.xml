@@ -3,28 +3,34 @@
     <channel>
         <title>Portside</title>
         <item>
-            <title>0.7.1</title>
-            <pubDate>Sat, 12 Dec 2026 20:41:06 +0000</pubDate>
-            <sparkle:version>0.7.1</sparkle:version>
-            <sparkle:shortVersionString>0.7.1</sparkle:shortVersionString>
+            <title>0.7.2</title>
+            <pubDate>Sun, 13 Dec 2026 19:54:09 +0000</pubDate>
+            <sparkle:version>0.7.2</sparkle:version>
+            <sparkle:shortVersionString>0.7.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <description><![CDATA[<!DOCTYPE html><html><body><pre style="font-family: -apple-system; white-space: pre-wrap">
 
-Portside 0.7.1 refines pane framing and Light mode colors for cleaner native
-macOS presentation while preserving the Harbor Night Dark theme.
+Portside 0.7.2 makes hover tooltips appear reliably across the window with
+keyboard shortcuts shown where they apply, and adds a header button to open the
+Keyboard Shortcuts reference.
 
-### Visual refinements
+### Tooltips and Help
 
-- **Concentric pane chrome:** Replaced the nested pane, tab, and path-bar
-  borders with one rounded pane frame, smaller rounded tabs set just inside
-  it, and a slimmer borderless path header. Editing the path inline (⌘L or
-  double-click) now highlights the field with an accent-colored ring.
-- **Neutral Light palette:** Updated Light mode from warm beige and muted teal
-  to neutral macOS grays with a native blue accent and a blue-tinted active
-  header against gray inactive headers so focus stays clear at a glance. Dark
-  mode keeps the Harbor Night slate palette and teal accent; its active pane
-  keeps the teal border without the soft teal outer glow.
+- Working hover tooltips with shortcuts: Hovering over window header buttons,
+  path-bar icon buttons (Volumes, Home, and Favorites) and the filter chip,
+  Favorites sidebar rows and buttons, tab titles and tab strip controls, search
+  and Go to Folder icon buttons, Quick View's close button, terminal toggle,
+  sync, and copy-path buttons, and the bottom F-key action strip now shows
+  native macOS tooltips reliably. Tooltips include direct keyboard shortcuts
+  where one applies (Favorites ⌃⌘S, Connect ⌘K, Search ⌘F, Keyboard Shortcuts
+  ⇧⌘/, Home ⇧⌘H, pane Favorites ⌘D to add or remove, New Tab ⌘T, terminal
+  toggle ⌃`, Esc to clear a filter or close Search and Quick View, and F2, F3,
+  F5–F8 / ⌘⌫ on the bottom strip). Tooltips on covered background controls stay
+  hidden while a dialog, Quick View, or the lock screen is open.
+- Header Help button: Added a circular ? button at the top-right edge of the
+  window header beside Appearance that opens the Keyboard Shortcuts window
+  (⇧⌘/), alongside Help → Keyboard Shortcuts.
 
 ### Known limitations
 
@@ -43,7 +49,7 @@ macOS presentation while preserving the Harbor Night Dark theme.
   Portside does not clean them up automatically.
 </pre></body></html>
 ]]></description>
-            <enclosure url="https://github.com/iliedanila/getportside.com/releases/download/v0.7.1/Portside-0.7.1.dmg" length="5062171" type="application/octet-stream" sparkle:edSignature="3lfVQVQpyLrR2Q3yF3+q9S1JlO8DofhpzZlcUDNhZHVzFmAA+u5UgDvWn/pin1kA3lpm6I7vfZxV34HtJlPuAw=="/>
+            <enclosure url="https://github.com/iliedanila/getportside.com/releases/download/v0.7.2/Portside-0.7.2.dmg" length="5068169" type="application/octet-stream" sparkle:edSignature="JecnoPgJRA4PmqEfwJcjYhEeKh4/CxorWhxDVXrcSHGzbGpmm3YtcGTwr4gUpogC9HtNrKAffZXRAlOmRV6tDQ=="/>
         </item>
     </channel>
 </rss>
