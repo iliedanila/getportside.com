@@ -3,37 +3,38 @@
     <channel>
         <title>Portside</title>
         <item>
-            <title>0.7.2</title>
-            <pubDate>Sun, 13 Dec 2026 19:54:09 +0000</pubDate>
-            <sparkle:version>0.7.2</sparkle:version>
-            <sparkle:shortVersionString>0.7.2</sparkle:shortVersionString>
+            <title>0.7.3</title>
+            <pubDate>Mon, 14 Dec 2026 07:47:39 +0000</pubDate>
+            <sparkle:version>0.7.3</sparkle:version>
+            <sparkle:shortVersionString>0.7.3</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <description><![CDATA[<!DOCTYPE html><html><body><pre style="font-family: -apple-system; white-space: pre-wrap">
 
-Portside 0.7.2 makes hover tooltips appear reliably across the window with
-keyboard shortcuts shown where they apply, and adds a header button to open the
-Keyboard Shortcuts reference.
+Portside 0.7.3 adds a center bridge button between the two panes and a ⌘E
+shortcut to open the active tab's folder in the opposite pane.
 
-### Tooltips and Help
+### Mirroring folders between panes
 
-- Working hover tooltips with shortcuts: Hovering over window header buttons,
-  path-bar icon buttons (Volumes, Home, and Favorites) and the filter chip,
-  Favorites sidebar rows and buttons, tab titles and tab strip controls, search
-  and Go to Folder icon buttons, Quick View's close button, terminal toggle,
-  sync, and copy-path buttons, and the bottom F-key action strip now shows
-  native macOS tooltips reliably. Tooltips include direct keyboard shortcuts
-  where one applies (Favorites ⌃⌘S, Connect ⌘K, Search ⌘F, Keyboard Shortcuts
-  ⇧⌘/, Home ⇧⌘H, pane Favorites ⌘D to add or remove, New Tab ⌘T, terminal
-  toggle ⌃`, Esc to clear a filter or close Search and Quick View, and F2, F3,
-  F5–F8 / ⌘⌫ on the bottom strip). Tooltips on covered background controls stay
-  hidden while a dialog, Quick View, or the lock screen is open.
-- Header Help button: Added a circular ? button at the top-right edge of the
-  window header beside Appearance that opens the Keyboard Shortcuts window
-  (⇧⌘/), alongside Help → Keyboard Shortcuts.
+- Center bridge button: A circular button sits on the divider between the left
+  and right path bars, pointing from the active pane toward the opposite pane.
+  Clicking it opens the active tab's current folder in the opposite pane's
+  active tab while keeping the active pane focused. When both panes already
+  show the same folder, the icon switches to an equals sign and the button
+  disables until one pane moves. If the opposite tab is connected to an SFTP
+  server, mirroring switches that tab to the local folder and closes its SFTP
+  connection.
+- Keyboard shortcut and menu command: Press ⌘E or choose Navigate → Mirror
+  Folder to Other Pane to open the active tab's folder in the opposite pane
+  without moving focus away from the active pane, command bar, or terminal. The
+  shortcut is listed in the Keyboard Shortcuts window (⇧⌘/) under Panes and
+  Tabs. Mirroring disables while a dialog, an operation in the opposite tab, or
+  the lock screen is open.
 
 ### Known limitations
 
+- Mirroring is unavailable when the active tab is an SFTP folder while
+  connection sharing between tabs is deferred.
 - Search matches filenames only, returns the first 200 matches, and stays on
   its starting volume. It does not follow symbolic links or descend into packages.
 - Regex matching is case-insensitive by default; inline flags can change it.
@@ -49,7 +50,7 @@ Keyboard Shortcuts reference.
   Portside does not clean them up automatically.
 </pre></body></html>
 ]]></description>
-            <enclosure url="https://github.com/iliedanila/getportside.com/releases/download/v0.7.2/Portside-0.7.2.dmg" length="5068169" type="application/octet-stream" sparkle:edSignature="JecnoPgJRA4PmqEfwJcjYhEeKh4/CxorWhxDVXrcSHGzbGpmm3YtcGTwr4gUpogC9HtNrKAffZXRAlOmRV6tDQ=="/>
+            <enclosure url="https://github.com/iliedanila/getportside.com/releases/download/v0.7.3/Portside-0.7.3.dmg" length="5094862" type="application/octet-stream" sparkle:edSignature="Bymtia7lTQU0S+8KQwcQjVICgYNTR7+MqfFfbQ/fbWcMTlDDG6AFytMI/YII8MMNPfM9WxO4KwvMZCv64X9RBw=="/>
         </item>
     </channel>
 </rss>
