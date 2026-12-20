@@ -3,55 +3,52 @@
     <channel>
         <title>Portside</title>
         <item>
-            <title>0.8.0</title>
-            <pubDate>Sun, 20 Dec 2026 20:23:32 +0200</pubDate>
-            <sparkle:version>0.8.0</sparkle:version>
-            <sparkle:shortVersionString>0.8.0</sparkle:shortVersionString>
+            <title>0.8.1</title>
+            <pubDate>Mon, 21 Dec 2026 00:41:17 +0200</pubDate>
+            <sparkle:version>0.8.1</sparkle:version>
+            <sparkle:shortVersionString>0.8.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <description><![CDATA[<!DOCTYPE html><html><body><pre style="font-family: -apple-system; white-space: pre-wrap">
 
-Portside 0.8.0 runs Copy and Move operations in a background transfer queue so
-you can keep browsing and working while files transfer, and adds optional
-SHA-256 checksum verification whenever file data is copied.
+Portside 0.8.1 adds account visibility and Sign Out in the License sheet,
+clearer trial purchase options during the 7-day trial, and anonymous usage
+analytics with a Privacy switch in Settings.
 
-### Background transfer queue
+### Licensing and trial visibility
 
-- Keep working during transfers: Confirming a Copy or Move closes the dialog
-  right away and runs transfers one at a time in confirmation order while both
-  panes, tabs, Quick View, drag-and-drop, and the embedded terminal stay
-  usable. Move to Trash, Undo Move to Trash (⌘Z), Delete Permanently, New
-  Folder, New File, and Rename continue to run immediately without waiting
-  behind queued transfers.
-- Transfers header pill and panel: While transfers are running, waiting in line,
-  or holding an unreviewed error, a compact progress pill appears in the top bar
-  to the left of Favorites. Clicking it opens the Transfers panel inside the
-  window, where you can monitor byte and item progress, cancel an individual
-  transfer or Cancel All, Clear Completed transfers, and read or copy error and
-  recovery details. Unreviewed failures or cancellations keep the pill
-  highlighted in amber, and pressing ⌘W while an unreviewed transfer problem
-  remains opens the Transfers panel instead of closing the window so recovery
-  paths are not lost.
-- SFTP and removable volume safety: Remote SFTP connections stay open until
-  queued transfers using them finish, even if you close that tab or navigate to
-  Home, and opening remote folders stays responsive while transfers stream.
-  Ejecting a drive or network volume refuses upfront if an active or queued
-  transfer is using it, and renaming or moving a local folder currently open in
-  a tab (or one of its parent folders) on the same disk stops any queued or
-  running transfer inside that folder while unrelated transfers continue.
+- Account email and Sign Out: While this Mac is licensed, Portside → License…
+  now displays the licensed email address (`Licensed to …`, backfilled
+  automatically on check-in for already-signed-in Macs) alongside Sign in with
+  another account… and Sign Out. Sign Out releases this Mac's active seat on
+  the server when online, clears saved local credentials even while offline
+  without resetting the trial clock, and shows a signed-out cover with Sign In…,
+  Buy Portside — €14, and remaining trial days if any.
+- Trial pill and direct Buy menu item: During an active 7-day trial, a quiet
+  `Trial · N days left` pill appears in the top bar (yielding whenever the
+  Transfers pill is visible) and a direct Buy Portside — €14 item appears in
+  the Portside menu. Both disappear once licensed.
+- One-time anonymous trial check-in: Unlicensed Macs check in once with
+  `license.getportside.com` using only a scrambled hash of this Mac's hardware
+  UUID (never an email address or serial number) so each Mac receives one
+  7-day trial while offline first launches remain unblocked.
 
-### Optional SHA-256 file verification
+### Anonymous usage analytics and Privacy settings
 
-- Verify copied files (SHA-256): Copy and Move confirmation dialogs include a
-  Verify copied files (SHA-256) checkbox that starts unchecked on every new
-  transfer. When turned on, Portside verifies SHA-256 checksums whenever file
-  data is copied (Copies, cross-disk local Moves, and local-to-SFTP or
-  SFTP-to-local Moves) by flushing and reading back the written temporary bytes
-  before putting the item in place, replacing an existing item, or removing the
-  original on a Move, while same-disk local Moves and same-server SFTP Moves
-  rename in place without copying file data. When the destination is an SFTP
-  server, a note below the checkbox explains that Portside reads copied files
-  back over the connection to verify them.
+- Settings → Privacy: Added a Share anonymous usage analytics toggle (on by
+  default). Turning it off immediately stops sending analytics, clears any
+  unsent queue, and removes anonymous buy-link referral parameters.
+- What is sent: Anonymous counts for trial starts and expirations, app launches
+  (with license standing, trial day, and app and macOS versions), in-app Buy
+  clicks (with surface and hours since trial start), high-level feature use
+  (completed local and remote file operations — create, rename, copy, move,
+  trash, delete, restore — plus search, Quick View, terminal, SFTP, SMB, and
+  folder mirroring), and license activations with time from trial start to
+  activation. Events go to `license.getportside.com` under a random per-install
+  identifier not linked to email or Mac serial number, where the server
+  attaches a Cloudflare-derived country code (without storing your IP address)
+  and forwards them to PostHog Cloud EU (Frankfurt). File names, folder paths,
+  server addresses, and terminal output never leave your Mac.
 
 ### Known limitations
 
@@ -74,7 +71,7 @@ SHA-256 checksum verification whenever file data is copied.
   Portside does not clean them up automatically.
 </pre></body></html>
 ]]></description>
-            <enclosure url="https://github.com/iliedanila/getportside.com/releases/download/v0.8.0/Portside-0.8.0.dmg" length="5317857" type="application/octet-stream" sparkle:edSignature="p/thC1kUZl0oI+lsSw5Qwbd1HZA+IwvquBRK4ytirWFKykUCYEquwf6Z9KnRi9WImyPrw3zwtN6VeyoiXGaDDw=="/>
+            <enclosure url="https://github.com/iliedanila/getportside.com/releases/download/v0.8.1/Portside-0.8.1.dmg" length="5376338" type="application/octet-stream" sparkle:edSignature="dARP3UTZ9n/ZKV/mNXCcxYk7q38SfhNEIWsdKoR5ZU3N4ACsIgjmrwtEx6JEqANxphTOc74KbpPaeYTvuAlVCQ=="/>
         </item>
     </channel>
 </rss>
