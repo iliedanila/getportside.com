@@ -31,6 +31,71 @@
     }
   }
 
+  function scrubUrl(raw) {
+    if (typeof raw !== "string") {
+      return raw;
+    }
+    if (raw.indexOf("ref=") === -1 && raw.indexOf("client_reference_id=") === -1) {
+      return raw;
+    }
+    try {
+      var parsed = new URL(raw, window.location.origin);
+      parsed.searchParams.delete("ref");
+      parsed.searchParams.delete("client_reference_id");
+      return parsed.toString();
+    } catch (_err) {
+      return raw;
+    }
+  }
+
+  function beforeSend(event) {
+    if (!event) {
+      return event;
+    }
+    var props = event.properties || (event.properties = {});
+    if (props.source_surface === undefined) {
+      props.source_surface = "website";
+    }
+    if (geoCountry) {
+      if (props.country === undefined) {
+        props.country = geoCountry;
+      }
+      if (props.$geoip_country_code === undefined) {
+        props.$geoip_country_code = geoCountry;
+      }
+    }
+    if (fromAppTrial && props.from_app_trial === undefined) {
+      props.from_app_trial = true;
+    }
+    var urlKeys = ["$current_url", "$referrer", "$raw_url", "href"];
+    for (var i = 0; i < urlKeys.length; i++) {
+      var key = urlKeys[i];
+      if (typeof props[key] === "string") {
+        props[key] = scrubUrl(props[key]);
+      }
+    }
+    if (Array.isArray(props.$elements)) {
+      props.$elements = props.$elements.map(function (el) {
+        if (!el || typeof el.attr__href !== "string") {
+          return el;
+        }
+        var cleaned = scrubUrl(el.attr__href);
+        if (cleaned === el.attr__href) {
+          return el;
+        }
+        var copy = {};
+        for (var k in el) {
+          if (Object.prototype.hasOwnProperty.call(el, k)) {
+            copy[k] = el[k];
+          }
+        }
+        copy.attr__href = cleaned;
+        return copy;
+      });
+    }
+    return event;
+  }
+
   function withContext(props) {
     var out = { source_surface: "website" };
     if (geoCountry) {
@@ -215,32 +280,42 @@
         });
       });
     }
+  }
 
-    if (typeof IntersectionObserver === "function") {
-      var seenSections = {};
-      var sections = document.querySelectorAll("section[id], section[data-section]");
-      var observer = new IntersectionObserver(
-        function (entries) {
-          for (var s = 0; s < entries.length; s++) {
-            var entry = entries[s];
-            if (!entry.isIntersecting) {
-              continue;
-            }
-            var sectionName =
-              entry.target.getAttribute("data-section") || entry.target.getAttribute("id");
-            if (!sectionName || seenSections[sectionName]) {
-              continue;
-            }
-            seenSections[sectionName] = true;
-            capture("section_viewed", { section: sectionName });
-            observer.unobserve(entry.target);
+  function observeSections() {
+    if (typeof IntersectionObserver !== "function") {
+      return;
+    }
+    var seenSections = {};
+    var sections = document.querySelectorAll("section[id], section[data-section]");
+    var observer = new IntersectionObserver(
+      function (entries) {
+        for (var s = 0; s < entries.length; s++) {
+          var entry = entries[s];
+          if (!entry.isIntersecting) {
+            continue;
           }
-        },
-        { threshold: 0.35 }
-      );
-      for (var p = 0; p < sections.length; p++) {
-        observer.observe(sections[p]);
-      }
+          var viewportHeight = window.innerHeight || document.documentElement.clientHeight || 0;
+          var visibleEnough =
+            entry.intersectionRatio >= 0.35 ||
+            (viewportHeight > 0 && entry.intersectionRect.height >= viewportHeight * 0.5);
+          if (!visibleEnough) {
+            continue;
+          }
+          var sectionName =
+            entry.target.getAttribute("data-section") || entry.target.getAttribute("id");
+          if (!sectionName || seenSections[sectionName]) {
+            continue;
+          }
+          seenSections[sectionName] = true;
+          capture("section_viewed", { section: sectionName });
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.35] }
+    );
+    for (var p = 0; p < sections.length; p++) {
+      observer.observe(sections[p]);
     }
   }
 
@@ -260,6 +335,7 @@
       disable_session_recording: true,
       disable_surveys: true,
       advanced_disable_feature_flags: true,
+      before_send: beforeSend,
     });
 
     wirePageInteractions();
@@ -267,6 +343,7 @@
     fetchCountryWithTimeout(350).then(function (country) {
       geoCountry = country;
       capture("$pageview");
+      observeSections();
     });
   }
 
