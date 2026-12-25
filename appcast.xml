@@ -3,52 +3,40 @@
     <channel>
         <title>Portside</title>
         <item>
-            <title>0.8.1</title>
-            <pubDate>Mon, 21 Dec 2026 00:41:17 +0200</pubDate>
-            <sparkle:version>0.8.1</sparkle:version>
-            <sparkle:shortVersionString>0.8.1</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <title>0.8.2</title>
+            <pubDate>Fri, 25 Dec 2026 17:40:50 +0200</pubDate>
+            <sparkle:version>0.8.2</sparkle:version>
+            <sparkle:shortVersionString>0.8.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <description><![CDATA[<!DOCTYPE html><html><body><pre style="font-family: -apple-system; white-space: pre-wrap">
 
-Portside 0.8.1 adds account visibility and Sign Out in the License sheet,
-clearer trial purchase options during the 7-day trial, and anonymous usage
-analytics with a Privacy switch in Settings.
+Portside 0.8.2 lowers the minimum supported macOS version from macOS 26.0 to
+macOS 15.0 (Sequoia) on Apple silicon, adopts a layered app icon for native
+rendering on both macOS 15 and macOS 26+, and fixes two macOS 15 compatibility
+issues.
 
-### Licensing and trial visibility
+### macOS 15 Sequoia support and app icon
 
-- Account email and Sign Out: While this Mac is licensed, Portside → License…
-  now displays the licensed email address (`Licensed to …`, backfilled
-  automatically on check-in for already-signed-in Macs) alongside Sign in with
-  another account… and Sign Out. Sign Out releases this Mac's active seat on
-  the server when online, clears saved local credentials even while offline
-  without resetting the trial clock, and shows a signed-out cover with Sign In…,
-  Buy Portside — €14, and remaining trial days if any.
-- Trial pill and direct Buy menu item: During an active 7-day trial, a quiet
-  `Trial · N days left` pill appears in the top bar (yielding whenever the
-  Transfers pill is visible) and a direct Buy Portside — €14 item appears in
-  the Portside menu. Both disappear once licensed.
-- One-time anonymous trial check-in: Unlicensed Macs check in once with
-  `license.getportside.com` using only a scrambled hash of this Mac's hardware
-  UUID (never an email address or serial number) so each Mac receives one
-  7-day trial while offline first launches remain unblocked.
+- Lowered minimum macOS to 15.0 (Sequoia): Portside now runs on Apple silicon
+  Macs running macOS 15.0 or later.
+- Layered app icon: Replaced the static full-bleed square icon with a layered
+  app icon that compiles into a native Liquid Glass icon (Light, Dark, and
+  Tinted appearances) on macOS 26+ and a pre-masked rounded icon in the Dock,
+  Finder, Spotlight, and disk image on macOS 15.
 
-### Anonymous usage analytics and Privacy settings
+### Stability and compatibility fixes
 
-- Settings → Privacy: Added a Share anonymous usage analytics toggle (on by
-  default). Turning it off immediately stops sending analytics, clears any
-  unsent queue, and removes anonymous buy-link referral parameters.
-- What is sent: Anonymous counts for trial starts and expirations, app launches
-  (with license standing, trial day, and app and macOS versions), in-app Buy
-  clicks (with surface and hours since trial start), high-level feature use
-  (completed local and remote file operations — create, rename, copy, move,
-  trash, delete, restore — plus search, Quick View, terminal, SFTP, SMB, and
-  folder mirroring), and license activations with time from trial start to
-  activation. Events go to `license.getportside.com` under a random per-install
-  identifier not linked to email or Mac serial number, where the server
-  attaches a Cloudflare-derived country code (without storing your IP address)
-  and forwards them to PostHog Cloud EU (Frankfurt). File names, folder paths,
-  server addresses, and terminal output never leave your Mac.
+- Read-only directory copies on macOS 15: Fixed an `EACCES` failure when
+  committing newly copied read-only directories (`0500`/`0555`) on macOS 15 by
+  temporarily granting owner write permission on Portside's staging directory
+  through an open descriptor across commit and restoring the exact original
+  mode bits afterward.
+- Pre-macOS 26.4 teardown crash fix: Removed default `MainActor` isolation from
+  the app target so Swift does not emit synthesized isolated destructors that
+  trigger Apple's pre-macOS 26.4 `TaskLocal` teardown crash on macOS 15.4–15.8
+  and macOS 26.0–26.3, and enforced a build and release gate forbidding that
+  runtime import.
 
 ### Known limitations
 
@@ -71,7 +59,7 @@ analytics with a Privacy switch in Settings.
   Portside does not clean them up automatically.
 </pre></body></html>
 ]]></description>
-            <enclosure url="https://github.com/iliedanila/getportside.com/releases/download/v0.8.1/Portside-0.8.1.dmg" length="5376338" type="application/octet-stream" sparkle:edSignature="dARP3UTZ9n/ZKV/mNXCcxYk7q38SfhNEIWsdKoR5ZU3N4ACsIgjmrwtEx6JEqANxphTOc74KbpPaeYTvuAlVCQ=="/>
+            <enclosure url="https://github.com/iliedanila/getportside.com/releases/download/v0.8.2/Portside-0.8.2.dmg" length="6982388" type="application/octet-stream" sparkle:edSignature="WG5hbD+knS2a5UE04fkZn3JxL7vmY7vAW4gGCAaVEm9m4UzthExZvxKO+/xW7zRQ8rlguJi+q41Pvy+c+4itBw=="/>
         </item>
     </channel>
 </rss>
