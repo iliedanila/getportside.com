@@ -178,7 +178,7 @@
   }
 
   function failAttempt(attemptId, heading, message) {
-    if (!activeAttempt || activeAttempt.id !== attemptId) {
+    if (!activeAttempt || activeAttempt.id !== attemptId || activeAttempt.failed) {
       return;
     }
     clearSilentTimer();

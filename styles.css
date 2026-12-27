@@ -616,7 +616,7 @@ button.btn:disabled { opacity: 0.72; cursor: progress; transform: none; }
   overflow: auto;
   display: grid;
   place-items: center;
-  padding: 1.5rem;
+  padding: 1rem;
   background: rgba(16, 23, 28, 0.56);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
@@ -625,7 +625,7 @@ button.btn:disabled { opacity: 0.72; cursor: progress; transform: none; }
 }
 
 .download-gate-card {
-  width: min(24rem, calc(100vw - 2rem));
+  width: min(24rem, 100%);
   background: var(--paper);
   color: var(--ink);
   border: 1px solid var(--sandline);
