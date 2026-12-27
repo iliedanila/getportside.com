@@ -3,40 +3,32 @@
     <channel>
         <title>Portside</title>
         <item>
-            <title>0.8.2</title>
-            <pubDate>Fri, 25 Dec 2026 17:40:50 +0200</pubDate>
-            <sparkle:version>0.8.2</sparkle:version>
-            <sparkle:shortVersionString>0.8.2</sparkle:shortVersionString>
+            <title>0.8.3</title>
+            <pubDate>Sun, 27 Dec 2026 11:22:25 +0200</pubDate>
+            <sparkle:version>0.8.3</sparkle:version>
+            <sparkle:shortVersionString>0.8.3</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <description><![CDATA[<!DOCTYPE html><html><body><pre style="font-family: -apple-system; white-space: pre-wrap">
 
-Portside 0.8.2 lowers the minimum supported macOS version from macOS 26.0 to
-macOS 15.0 (Sequoia) on Apple silicon, adopts a layered app icon for native
-rendering on both macOS 15 and macOS 26+, and fixes two macOS 15 compatibility
-issues.
+Portside 0.8.3 excludes the parent folder row (`..`) from selection and marking
+everywhere in the file table so Select All and mouse clicks match Space,
+Shift-Arrows, and Invert Selection.
 
-### macOS 15 Sequoia support and app icon
+### Selection and parent-row fixes
 
-- Lowered minimum macOS to 15.0 (Sequoia): Portside now runs on Apple silicon
-  Macs running macOS 15.0 or later.
-- Layered app icon: Replaced the static full-bleed square icon with a layered
-  app icon that compiles into a native Liquid Glass icon (Light, Dark, and
-  Tinted appearances) on macOS 26+ and a pre-masked rounded icon in the Dock,
-  Finder, Spotlight, and disk image on macOS 15.
-
-### Stability and compatibility fixes
-
-- Read-only directory copies on macOS 15: Fixed an `EACCES` failure when
-  committing newly copied read-only directories (`0500`/`0555`) on macOS 15 by
-  temporarily granting owner write permission on Portside's staging directory
-  through an open descriptor across commit and restoring the exact original
-  mode bits afterward.
-- Pre-macOS 26.4 teardown crash fix: Removed default `MainActor` isolation from
-  the app target so Swift does not emit synthesized isolated destructors that
-  trigger Apple's pre-macOS 26.4 `TaskLocal` teardown crash on macOS 15.4–15.8
-  and macOS 26.0–26.3, and enforced a build and release gate forbidding that
-  runtime import.
+- Select All (⌘A) excludes `..`: Pressing ⌘A now marks only visible files and
+  folders without highlighting the parent folder row, and Edit → Select All
+  disables when a subfolder is empty or filtered down to zero matches.
+- Consistent clicks on `..`: Plain-clicking `..` moves the commander cursor
+  there and clears marked items without highlighting `..`; ⌘-clicking keeps
+  existing marks; ⇧-clicking across `..` marks only the real items in the
+  range; double-clicking and Return still navigate up.
+- Non-destructive right-click on `..`: Right-clicking `..` preserves your
+  marked items and opens the parent folder directly via Open.
+- Empty and single-item edge cases: Pressing ⌘A in an empty subfolder no longer
+  enables Deselect All (⇧⌘A), and pressing ⌘A in a single-item subfolder keeps
+  File → Open (⌘O) enabled for that item.
 
 ### Known limitations
 
@@ -59,7 +51,7 @@ issues.
   Portside does not clean them up automatically.
 </pre></body></html>
 ]]></description>
-            <enclosure url="https://github.com/iliedanila/getportside.com/releases/download/v0.8.2/Portside-0.8.2.dmg" length="6982388" type="application/octet-stream" sparkle:edSignature="WG5hbD+knS2a5UE04fkZn3JxL7vmY7vAW4gGCAaVEm9m4UzthExZvxKO+/xW7zRQ8rlguJi+q41Pvy+c+4itBw=="/>
+            <enclosure url="https://github.com/iliedanila/getportside.com/releases/download/v0.8.3/Portside-0.8.3.dmg" length="6983240" type="application/octet-stream" sparkle:edSignature="h3+2bHUbSPbxvPDyfnmftjd4WoOSJas0or94rgXwJeUs2rw8gjENZUX429HgX1QsnrcGgYnCVn0ZSDyrOBH8Dg=="/>
         </item>
     </channel>
 </rss>
