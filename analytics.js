@@ -224,16 +224,13 @@
   }
 
   function wirePageInteractions() {
-    var downloadLinks = document.querySelectorAll("a[data-analytics-download]");
-    for (var i = 0; i < downloadLinks.length; i++) {
-      downloadLinks[i].addEventListener("click", function (event) {
-        var el = event.currentTarget;
-        capture("download_clicked", {
-          placement: el.getAttribute("data-analytics-download") || "unknown",
-          version: el.getAttribute("data-analytics-version") || "unknown",
-        });
+    window.addEventListener("portside:download-verified", function (event) {
+      var detail = (event && event.detail) || {};
+      capture("download_clicked", {
+        placement: detail.placement || "unknown",
+        version: detail.version || "unknown",
       });
-    }
+    });
 
     var buyLinks = document.querySelectorAll("a[data-analytics-buy]");
     for (var j = 0; j < buyLinks.length; j++) {

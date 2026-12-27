@@ -118,15 +118,22 @@ h2 {
 .brand svg { display: block; }
 
 .topnav { display: flex; gap: 1.35rem; margin-left: auto; align-items: center; }
-.topnav a {
+.topnav a,
+.topnav .topnav-btn {
   font-family: var(--mono);
   font-size: 0.8rem;
   letter-spacing: 0.02em;
   text-decoration: none;
   color: var(--ink-soft);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
   transition: color 120ms ease;
 }
-.topnav a:hover { color: var(--ink); }
+.topnav a:hover,
+.topnav .topnav-btn:hover { color: var(--ink); }
+.topnav .topnav-btn:disabled { opacity: 0.6; cursor: progress; }
 
 /* ---------- buttons ---------- */
 
@@ -153,7 +160,8 @@ h2 {
 
 .btn--ghost { border-color: var(--sandline); color: var(--ink); background: transparent; }
 
-.btn--gold[type="button"] { cursor: pointer; font: inherit; }
+button.btn { cursor: pointer; font-family: inherit; }
+button.btn:disabled { opacity: 0.72; cursor: progress; transform: none; }
 .btn--ghost:hover { border-color: var(--teal); }
 
 .btn--small { font-size: 0.85rem; padding: 0.45rem 0.85rem; border-radius: 8px; }
@@ -205,6 +213,11 @@ h2 {
   font-size: 0.74rem;
   letter-spacing: 0.04em;
   color: var(--ink-soft);
+}
+.hero-noscript {
+  margin: 0.2rem 0 0.8rem;
+  font-size: 0.86rem;
+  color: var(--teal-deep);
 }
 
 /* gold cargo arrows on the seam, straight from the icon */
@@ -503,7 +516,17 @@ h2 {
 .price-includes li { list-style: none; }
 
 .price-trial { margin-top: 0.8rem; font-size: 0.9rem; }
-.price-trial a { color: var(--teal); }
+.price-trial a,
+.price-trial .link-btn {
+  color: var(--teal);
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.price-trial .link-btn:disabled { opacity: 0.65; cursor: progress; }
 .price-checkout { margin-top: 1rem; font-size: 0.8rem; color: var(--ink-soft); }
 
 .price-req { text-align: center; margin-top: 1.6rem; font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.05em; color: var(--ink-soft); }
@@ -557,6 +580,112 @@ h2 {
 .doc ul { padding-left: 1.2rem; margin: 0.5rem 0; }
 .doc p + p { margin-top: 0.7rem; }
 
+/* ---------- Turnstile download verification gate ---------- */
+
+.download-gate {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  z-index: 60;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.download-gate[data-state="idle"] {
+  display: none;
+}
+
+/* Keep the Turnstile mount live at natural width during silent execution
+   (never display:none or 1px) while hiding interactive dialog chrome so no
+   focusable buttons remain reachable while aria-hidden="true". */
+.download-gate[data-state="verifying"] {
+  max-height: 100vh;
+  overflow: hidden;
+}
+.download-gate[data-state="verifying"] .download-gate-head,
+.download-gate[data-state="verifying"] .download-gate-status,
+.download-gate[data-state="verifying"] .download-gate-actions {
+  display: none;
+}
+
+.download-gate[data-state="interactive"],
+.download-gate[data-state="error"] {
+  inset: 0;
+  width: auto;
+  height: auto;
+  overflow: auto;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(16, 23, 28, 0.56);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.download-gate-card {
+  width: min(24rem, 100%);
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--sandline);
+  border-radius: 14px;
+  padding: 1.4rem 1.5rem 1.5rem;
+  box-shadow: 0 22px 54px rgba(10, 24, 30, 0.34);
+}
+
+.download-gate-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.download-gate-head h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.download-gate-close {
+  background: none;
+  border: 0;
+  color: var(--ink-soft);
+  font-size: 1.5rem;
+  line-height: 1;
+  padding: 0.1rem 0.35rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.download-gate-close:hover { color: var(--ink); background: var(--sand); }
+
+.download-gate-status {
+  color: var(--ink-soft);
+  font-size: 0.94rem;
+  margin-bottom: 1rem;
+}
+
+.download-gate-turnstile {
+  min-height: 0;
+}
+
+.download-gate[data-state="interactive"] .download-gate-turnstile {
+  display: flex;
+  justify-content: center;
+  margin: 0.4rem 0 0.2rem;
+}
+
+.download-gate-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.9rem;
+}
+
+.download-gate[data-state="interactive"] .download-gate-actions {
+  display: none;
+}
+
 /* ---------- motion ---------- */
 
 @keyframes caret { 50% { opacity: 0; } }
@@ -589,5 +718,6 @@ h2 {
   .showcase-toggle { max-width: 100%; }
   .showcase-pill { white-space: nowrap; font-size: 0.67rem; padding: 0.36rem 0.62rem; gap: 0.35rem; }
   .swatch { width: 7px; height: 7px; }
-  .topnav a:not(.btn) { display: none; }
+  .topnav a:not(.btn),
+  .topnav button:not(.btn) { display: none; }
 }
