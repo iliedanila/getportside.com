@@ -3,37 +3,47 @@
     <channel>
         <title>Portside</title>
         <item>
-            <title>0.8.3</title>
-            <pubDate>Sun, 27 Dec 2026 11:22:25 +0200</pubDate>
-            <sparkle:version>0.8.3</sparkle:version>
-            <sparkle:shortVersionString>0.8.3</sparkle:shortVersionString>
+            <title>0.8.4</title>
+            <pubDate>Sun, 27 Dec 2026 18:56:23 +0200</pubDate>
+            <sparkle:version>0.8.4</sparkle:version>
+            <sparkle:shortVersionString>0.8.4</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <description><![CDATA[<!DOCTYPE html><html><body><pre style="font-family: -apple-system; white-space: pre-wrap">
 
-Portside 0.8.3 excludes the parent folder row (`..`) from selection and marking
-everywhere in the file table so Select All and mouse clicks match Space,
-Shift-Arrows, and Invert Selection.
+Portside 0.8.4 adds per-tab Back and Forward folder history with leading
+path-header buttons, jump menus, and keyboard shortcuts so you can bounce
+between visited folders without losing your place.
 
-### Selection and parent-row fixes
+### Per-tab Back and Forward folder history
 
-- Select All (⌘A) excludes `..`: Pressing ⌘A now marks only visible files and
-  folders without highlighting the parent folder row, and Edit → Select All
-  disables when a subfolder is empty or filtered down to zero matches.
-- Consistent clicks on `..`: Plain-clicking `..` moves the commander cursor
-  there and clears marked items without highlighting `..`; ⌘-clicking keeps
-  existing marks; ⇧-clicking across `..` marks only the real items in the
-  range; double-clicking and Return still navigate up.
-- Non-destructive right-click on `..`: Right-clicking `..` preserves your
-  marked items and opens the parent folder directly via Open.
-- Empty and single-item edge cases: Pressing ⌘A in an empty subfolder no longer
-  enables Deselect All (⇧⌘A), and pressing ⌘A in a single-item subfolder keeps
-  File → Open (⌘O) enabled for that item.
+- Path-header buttons and jump menus: Compact Back (`&lt;`) and Forward (`&gt;`)
+  buttons now sit at the start of each pane's path bar ahead of Volumes, Home,
+  and Favorites. Click to step one folder, or right-click, Control-click, or
+  press and hold to open a jump menu of up to 25 recent folders with full-path
+  tooltips.
+- Keyboard shortcuts and Navigate menu: Press ⌘[ to go Back and ⌘] to go
+  Forward in the active tab, or use Navigate → Back and Navigate → Forward.
+  Both shortcuts appear in the Keyboard Shortcuts reference (⇧⌘/) under
+  Navigation and stand down while any dialog, sheet, or modal cover is open.
+- Per-tab stack with cursor memory: Each tab keeps its own session-only stack
+  of up to 100 visited folders that moves intact when you drag or move a tab
+  (`⇧⌘M`) to the other pane. Only folders that actually open enter history,
+  stepping Back or Forward restores your remembered cursor inside each folder,
+  folders that vanished or were unmounted show Retry without trapping Back or
+  Forward, and renaming a watched folder on disk updates the active tab and
+  retires old paths across every tab in the window.
+- SFTP reconnect without auto-dialing: Stepping Back or Forward to a live SFTP
+  session browses immediately (and reuses that tab's active connection for
+  other folders on the same server). If that server connection already closed,
+  Portside opens the prefilled Reconnect dialog without dialing silently,
+  leaving your tab and history untouched if you cancel.
 
 ### Known limitations
 
-- The transfer queue is kept for the current app session only; quitting Portside
-  does not save queued or completed transfers for the next launch.
+- Navigation history and the transfer queue are kept for the current app
+  session only; quitting Portside does not save Back/Forward stacks or queued
+  and completed transfers for the next launch.
 - Mirroring is unavailable when the active tab is an SFTP folder while
   connection sharing between tabs is deferred.
 - Search matches filenames only, returns the first 200 matches, and stays on
@@ -51,7 +61,7 @@ Shift-Arrows, and Invert Selection.
   Portside does not clean them up automatically.
 </pre></body></html>
 ]]></description>
-            <enclosure url="https://github.com/iliedanila/getportside.com/releases/download/v0.8.3/Portside-0.8.3.dmg" length="6983240" type="application/octet-stream" sparkle:edSignature="h3+2bHUbSPbxvPDyfnmftjd4WoOSJas0or94rgXwJeUs2rw8gjENZUX429HgX1QsnrcGgYnCVn0ZSDyrOBH8Dg=="/>
+            <enclosure url="https://github.com/iliedanila/getportside.com/releases/download/v0.8.4/Portside-0.8.4.dmg" length="7010859" type="application/octet-stream" sparkle:edSignature="T33RV6D2jUP57USHcpAUsFh4ADfKh8Qo27pvHw9WKrRBhhy0YxDlDv5m3YifQahx1YMKRRZTmSGdS9PrJom7Bg=="/>
         </item>
     </channel>
 </rss>
