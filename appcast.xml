@@ -3,51 +3,97 @@
     <channel>
         <title>Portside</title>
         <item>
-            <title>0.8.4</title>
-            <pubDate>Sun, 27 Dec 2026 18:56:23 +0200</pubDate>
-            <sparkle:version>0.8.4</sparkle:version>
-            <sparkle:shortVersionString>0.8.4</sparkle:shortVersionString>
+            <title>0.9.0</title>
+            <pubDate>Mon, 28 Dec 2026 23:31:15 +0200</pubDate>
+            <sparkle:version>0.9.0</sparkle:version>
+            <sparkle:shortVersionString>0.9.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <description><![CDATA[<!DOCTYPE html><html><body><pre style="font-family: -apple-system; white-space: pre-wrap">
 
-Portside 0.8.4 adds per-tab Back and Forward folder history with leading
-path-header buttons, jump menus, and keyboard shortcuts so you can bounce
-between visited folders without losing your place.
+Portside 0.9.0 brings a wave of everyday dual-pane workflows: Finder-compatible
+file clipboard and Duplicate, two-way folder sync with the embedded terminal,
+selectable external terminal and F4 editor apps in Settings, full-pane Swap
+Panes with a split-divider button, and window-wide Reopen Closed Tab.
 
-### Per-tab Back and Forward folder history
+### File clipboard and in-place Duplicate
 
-- Path-header buttons and jump menus: Compact Back (`&lt;`) and Forward (`&gt;`)
-  buttons now sit at the start of each pane's path bar ahead of Volumes, Home,
-  and Favorites. Click to step one folder, or right-click, Control-click, or
-  press and hold to open a jump menu of up to 25 recent folders with full-path
-  tooltips.
-- Keyboard shortcuts and Navigate menu: Press ⌘[ to go Back and ⌘] to go
-  Forward in the active tab, or use Navigate → Back and Navigate → Forward.
-  Both shortcuts appear in the Keyboard Shortcuts reference (⇧⌘/) under
-  Navigation and stand down while any dialog, sheet, or modal cover is open.
-- Per-tab stack with cursor memory: Each tab keeps its own session-only stack
-  of up to 100 visited folders that moves intact when you drag or move a tab
-  (`⇧⌘M`) to the other pane. Only folders that actually open enter history,
-  stepping Back or Forward restores your remembered cursor inside each folder,
-  folders that vanished or were unmounted show Retry without trapping Back or
-  Forward, and renaming a watched folder on disk updates the active tab and
-  retires old paths across every tab in the window.
-- SFTP reconnect without auto-dialing: Stepping Back or Forward to a live SFTP
-  session browses immediately (and reuses that tab's active connection for
-  other folders on the same server). If that server connection already closed,
-  Portside opens the prefilled Reconnect dialog without dialing silently,
-  leaving your tab and history untouched if you cancel.
+- Copy, Cut, Paste, Move, and Duplicate: Use `⌘C` to copy, `⌘X` to cut (dimming
+  cut rows across panes), `⌘V` to paste, `⌥⌘V` (`Edit → Move Items Here`) to
+  move copied items Finder-style, and `⇧⌘D` (`File → Duplicate`) to duplicate
+  selected items in place. Local copies interoperate with Finder and other Mac
+  apps.
+- Fast in-place copies, confirmed cross-folder transfers: In-place Duplicate
+  and same-folder Paste (`⌘C` then `⌘V`) queue straight into the background
+  transfer queue with Keep Both naming (`name copy`, `name copy 2`, …) and no
+  extra prompt, while cross-folder Paste and Move open the standard transfer
+  confirmation dialog. Same-folder Move stays disabled.
+
+### Two-way embedded terminal sync
+
+- Automatic folder sync in both directions: Navigating a local tab keeps its
+  idle embedded shell in step, and changing directories inside the terminal
+  (`cd`, `pushd`, `zoxide`, or shell functions) moves that tab to match once
+  the prompt settles—working out of the box with default macOS shells without
+  shell-profile hooks or extra toggles.
+- Safe guardrails: Portside never types `cd` into a running command, blocks
+  paths containing control characters or backslashes, skips redundant `cd`
+  commands when switching tabs or panes, and stands down on SFTP tabs or while
+  a dialog, Quick View, path edit, or search is active.
+
+### External Terminal (`⌥⌘T`) and External Editor (`F4`) in Settings
+
+- Selectable External Apps in Settings: Settings now groups **External Apps**
+  (`Terminal` and `Editor`) separately from **Embedded Terminal** (`Shell` and
+  `Text size`). Pick from installed curated terminals (Terminal, iTerm, Ghostty,
+  Warp, kitty) and editors (TextEdit, Visual Studio Code, Cursor, Zed, Sublime
+  Text, BBEdit, CotEditor, Nova), or use `Choose App…` to pick any `.app`
+  bundle.
+- Classic `F4` editing and live labels: Press `F4` or click `F4 Edit` in the
+  bottom action strip (or choose `Edit in &lt;App&gt;` from the File or context menu)
+  to open all marked local files—or the cursor file—in your chosen editor in
+  one launch, and `⌥⌘T` (`Open in &lt;App&gt;`) to open the active local folder in
+  your chosen terminal. Both launch through macOS Launch Services with zero
+  AppleScript prompts, update menu labels live, and report uninstalled apps
+  honestly instead of silently falling back.
+
+### Swap Panes (`⌘U`) and Reopen Closed Tab (`⇧⌘T`)
+
+- Full-pane Swap Panes: Press `⌘U`, choose `Navigate → Swap Panes`, or click
+  the new circular Swap button directly beneath Mirror on the center split
+  divider to flip all left and right tabs together with their running
+  terminals and active tab selections, while keeping keyboard focus on the same
+  side, keeping per-side column widths anchored, and leaving the gap between
+  the divider buttons draggable. Swapping is disabled while a dialog or any
+  tab's open operation or pending drop is active.
+- Window-wide Reopen Closed Tab: Press `⇧⌘T` or choose
+  `File → Reopen Closed Tab` to restore the most recently closed tab (up to 20
+  per window, including tabs closed from an inactive pane's tab strip) back
+  into its original pane and slot with its sort order and Back/Forward history.
+  Closed SFTP tabs reopen disconnected with a Reconnect button that opens the
+  prefilled Reconnect dialog without dialing silently.
+
+### Interface polish
+
+- Path-header arrow alignment: Optically centered the Back (`&lt;`) and Forward
+  (`&gt;`) buttons in the pane path bar alongside the Volumes, Home, and Favorites
+  controls.
 
 ### Known limitations
 
-- Navigation history and the transfer queue are kept for the current app
-  session only; quitting Portside does not save Back/Forward stacks or queued
-  and completed transfers for the next launch.
+- Navigation history, closed-tab history, and the transfer queue are kept for
+  the current app session only; quitting Portside does not save Back/Forward
+  stacks, closed tabs, or queued and completed transfers for the next launch.
 - Mirroring is unavailable when the active tab is an SFTP folder while
   connection sharing between tabs is deferred.
+- Two-way embedded terminal sync applies to local tabs only; SFTP tabs do not
+  auto-sync with the local shell.
+- `Edit in &lt;App&gt;` (`F4`) and `Open in &lt;App&gt;` (`⌥⌘T`) apply to local files and
+  folders only; remote SFTP items are not opened directly in external local
+  apps.
 - Search matches filenames only, returns the first 200 matches, and stays on
-  its starting volume. It does not follow symbolic links or descend into packages.
+  its starting volume. It does not follow symbolic links or descend into
+  packages.
 - Regex matching is case-insensitive by default; inline flags can change it.
   Invalid or excessively expensive expressions stop with an editable error.
 - Search is unavailable on SFTP tabs while recursive remote search is deferred.
@@ -56,12 +102,12 @@ between visited folders without losing your place.
   remote files to a local folder to view them.
 - On drives without APFS's one-step swap (such as Mac OS Extended, exFAT,
   FAT32, NFS, and SMB), Overwrite first moves the existing item aside, so its
-  name is briefly empty. If Portside crashes or the drive is unplugged at
-  that moment, both items stay under hidden names (`⇧⌘.` shows them), and
-  Portside does not clean them up automatically.
+  name is briefly empty. If Portside crashes or the drive is unplugged at that
+  moment, both items stay under hidden names (`⇧⌘.` shows them), and Portside
+  does not clean them up automatically.
 </pre></body></html>
 ]]></description>
-            <enclosure url="https://github.com/iliedanila/getportside.com/releases/download/v0.8.4/Portside-0.8.4.dmg" length="7010859" type="application/octet-stream" sparkle:edSignature="T33RV6D2jUP57USHcpAUsFh4ADfKh8Qo27pvHw9WKrRBhhy0YxDlDv5m3YifQahx1YMKRRZTmSGdS9PrJom7Bg=="/>
+            <enclosure url="https://github.com/iliedanila/getportside.com/releases/download/v0.9.0/Portside-0.9.0.dmg" length="7258322" type="application/octet-stream" sparkle:edSignature="T3merrWt1UUTml2EYpIVwNuWhqhtLOHw+3ybkLYS9oo5m1Y8anuIqOOgtVaWsGReCCJFsnP/K2NtSS6tLWHlDA=="/>
         </item>
     </channel>
 </rss>
