@@ -3,87 +3,109 @@
     <channel>
         <title>Portside</title>
         <item>
-            <title>0.9.0</title>
-            <pubDate>Mon, 28 Dec 2026 23:31:15 +0200</pubDate>
-            <sparkle:version>0.9.0</sparkle:version>
-            <sparkle:shortVersionString>0.9.0</sparkle:shortVersionString>
+            <title>0.10.0</title>
+            <pubDate>Tue, 29 Dec 2026 15:31:10 +0200</pubDate>
+            <sparkle:version>0.10.0</sparkle:version>
+            <sparkle:shortVersionString>0.10.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <description><![CDATA[<!DOCTYPE html><html><body><pre style="font-family: -apple-system; white-space: pre-wrap">
 
-Portside 0.9.0 brings a wave of everyday dual-pane workflows: Finder-compatible
-file clipboard and Duplicate, two-way folder sync with the embedded terminal,
-selectable external terminal and F4 editor apps in Settings, full-pane Swap
-Panes with a split-divider button, and window-wide Reopen Closed Tab.
+Portside 0.10.0 adds multi-file Batch Rename, exact conflict timestamps with
+Replace if Newer, per-job Pause/Resume and bounded SFTP retry, a session-only
+Operation Log, read-only archive browsing with Quick View and extraction, and
+Safe `Create Archive…` for ZIP (including optional WinZip AES-256 encryption)
+and TAR.GZ.
 
-### File clipboard and in-place Duplicate
+### Multi-file Batch Rename (`F2`) and shared `⌘Z` undo
 
-- Copy, Cut, Paste, Move, and Duplicate: Use `⌘C` to copy, `⌘X` to cut (dimming
-  cut rows across panes), `⌘V` to paste, `⌥⌘V` (`Edit → Move Items Here`) to
-  move copied items Finder-style, and `⇧⌘D` (`File → Duplicate`) to duplicate
-  selected items in place. Local copies interoperate with Finder and other Mac
-  apps.
-- Fast in-place copies, confirmed cross-folder transfers: In-place Duplicate
-  and same-folder Paste (`⌘C` then `⌘V`) queue straight into the background
-  transfer queue with Keep Both naming (`name copy`, `name copy 2`, …) and no
-  extra prompt, while cross-folder Paste and Move open the standard transfer
-  confirmation dialog. Same-folder Move stays disabled.
+- One combinable dialog on local and SFTP panes: Marking two or more items
+  switches `F2`, `File → Batch Rename…`, the action strip `F2 Rename` button,
+  and the context menu to Batch Rename. Combine Find/Replace (with optional
+  Match Case and bounded Regex), Letter Case (`Unchanged`, `lowercase`,
+  `UPPERCASE`, `Title Case`), and Prefix/Suffix using sequential `{n}` counters
+  and `{mod}` / `{today}` date tokens in a fixed pipeline.
+- Safe previews and collision blocking: File, package, symbolic link, and other
+  non-directory extensions stay protected by default (directories are always
+  treated whole), with an explicit `Include file extensions` checkbox to opt
+  in. Proposed names validate live against the entire directory snapshot
+  (including hidden and filtered items) and hard-block confirmation on any
+  invalid name, regex error, or collision.
+- Chain ordering, cycle breaking, and shared undo: Acyclic chains rename in
+  reverse order with zero temporary files, while closed loops break through a
+  private sibling hop with truthful recovery reporting if interrupted. Batch
+  Rename shares the window's single-level `⌘Z` undo slot with Move to Trash,
+  reversing only confirmed renamed items under the never-overwrite rule.
 
-### Two-way embedded terminal sync
+### Conflict timestamps, Pause/Resume, SFTP retry, and Operation Log
 
-- Automatic folder sync in both directions: Navigating a local tab keeps its
-  idle embedded shell in step, and changing directories inside the terminal
-  (`cd`, `pushd`, `zoxide`, or shell functions) moves that tab to match once
-  the prompt settles—working out of the box with default macOS shells without
-  shell-profile hooks or extra toggles.
-- Safe guardrails: Portside never types `cd` into a running command, blocks
-  paths containing control characters or backslashes, skips redundant `cd`
-  commands when switching tabs or panes, and stands down on SFTP tabs or while
-  a dialog, Quick View, path edit, or search is active.
+- Exact conflict timestamps and Replace if Newer: Transfer conflict rows now
+  display exact `yyyy-MM-dd HH:mm:ss` modification timestamps alongside a
+  **Replace if Newer** bulk button using a 2-second tolerance (failing closed
+  to Keep for within-2s, equal, older, missing-date, or non-overwritable
+  entries). SFTP uploads and same-server copies send best-effort `SETSTAT`
+  modification times before commit without failing transfers if a server
+  refuses them.
+- Per-job Pause/Resume and non-overlapping queue scheduling: Pause any queued
+  or running transfer (or archive creation) job in the Transfers panel. Pausing
+  cleans up the uncommitted staging file and restarts only that file from byte
+  0 on Resume, while letting non-overlapping queued jobs proceed ahead of it.
+- Bounded SFTP auto-retry and manual Retry: Genuine transport drops proven
+  strictly before commit retry up to three times with 1s / 2s / 4s exponential
+  backoff (never retrying commit-uncertain `RENAME`/`REMOVE`, auth, host-key,
+  permission, conflict, or SHA-256 verification errors). **Retry Failed** and
+  **Retry Remaining** rebuild fresh requests keeping original conflict choices
+  and SHA-256 settings while excluding commit-uncertain items and never
+  auto-dialing disconnected SFTP servers.
+- Session Operation Log (`⌥⌘L`): Choose `View → Operation Log` (`⌥⌘L`) to open
+  the **Log** tab inside the Transfers panel even while idle (the header pill
+  stays hidden when nothing is running). The bounded in-memory ring buffer
+  records every queued and immediate file mutation—including Batch Rename,
+  Undo, and Archive Creation—with status filters, search, and clean UTF-8 copy,
+  surviving `Clear Completed` and `⌘W` without writing to disk.
 
-### External Terminal (`⌥⌘T`) and External Editor (`F4`) in Settings
+### Archive browsing, Quick View, extraction, and Safe `Create Archive…`
 
-- Selectable External Apps in Settings: Settings now groups **External Apps**
-  (`Terminal` and `Editor`) separately from **Embedded Terminal** (`Shell` and
-  `Text size`). Pick from installed curated terminals (Terminal, iTerm, Ghostty,
-  Warp, kitty) and editors (TextEdit, Visual Studio Code, Cursor, Zed, Sublime
-  Text, BBEdit, CotEditor, Nova), or use `Choose App…` to pick any `.app`
-  bundle.
-- Classic `F4` editing and live labels: Press `F4` or click `F4 Edit` in the
-  bottom action strip (or choose `Edit in &lt;App&gt;` from the File or context menu)
-  to open all marked local files—or the cursor file—in your chosen editor in
-  one launch, and `⌥⌘T` (`Open in &lt;App&gt;`) to open the active local folder in
-  your chosen terminal. Both launch through macOS Launch Services with zero
-  AppleScript prompts, update menu labels live, and report uninstalled apps
-  honestly instead of silently falling back.
-
-### Swap Panes (`⌘U`) and Reopen Closed Tab (`⇧⌘T`)
-
-- Full-pane Swap Panes: Press `⌘U`, choose `Navigate → Swap Panes`, or click
-  the new circular Swap button directly beneath Mirror on the center split
-  divider to flip all left and right tabs together with their running
-  terminals and active tab selections, while keeping keyboard focus on the same
-  side, keeping per-side column widths anchored, and leaving the gap between
-  the divider buttons draggable. Swapping is disabled while a dialog or any
-  tab's open operation or pending drop is active.
-- Window-wide Reopen Closed Tab: Press `⇧⌘T` or choose
-  `File → Reopen Closed Tab` to restore the most recently closed tab (up to 20
-  per window, including tabs closed from an inactive pane's tab strip) back
-  into its original pane and slot with its sort order and Back/Forward history.
-  Closed SFTP tabs reopen disconnected with a Reconnect button that opens the
-  prefilled Reconnect dialog without dialing silently.
-
-### Interface polish
-
-- Path-header arrow alignment: Optically centered the Back (`&lt;`) and Forward
-  (`&gt;`) buttons in the pane path bar alongside the Volumes, Home, and Favorites
-  controls.
+- Read-only archive browsing: Press Return, double-click, press `⌘O`, or choose
+  `Browse Archive` on a local `.zip`, `.tar`, `.tar.gz`/`.tgz`, or `.7z` file
+  to open it in place like a read-only folder wearing cool-indigo `ARCHIVE`
+  chrome (`Open in Default App` and `Open With` remain in the context menu).
+  `..`, `⌘↑`, and breadcrumbs return to the enclosing local folder with the
+  cursor restored onto the archive file.
+- Quick View and extraction to local or SFTP: `F3` Quick View previews regular
+  archive entries up to 25 MB through an auto-cleaned temporary file. `F5`,
+  drag-out, and clipboard Paste extract files or whole folders into both local
+  and SFTP panes with single-pass `.tar.gz` / `.7z` decompression and optional
+  pre-commit SHA-256 verification. Encrypted ZIPs list filenames first and prompt
+  lazily for an in-memory-only password cleared on archive exit (never written
+  to Keychain or disk).
+- Safe `Create Archive…`: Choose `File → Create Archive…` or `Create Archive…`
+  from a local pane's item context menu to create clean cross-platform `.zip`
+  (plain or optional WinZip AES-256 encrypted) and `.tar.gz` archives into
+  `This folder` or a writable local `Other pane` in the background Transfers
+  queue. Includes live case-aware collision blocking, atomic never-overwrite
+  staging and commit, automatic exclusion of AppleDouble (`._*`, `__MACOSX`)
+  metadata, non-dereferenced symbolic link storage, upfront rejection of
+  special files (FIFOs, sockets, and devices), Pause/Resume support, and
+  sanitized Operation Log entries with zero password retention.
 
 ### Known limitations
 
-- Navigation history, closed-tab history, and the transfer queue are kept for
-  the current app session only; quitting Portside does not save Back/Forward
-  stacks, closed tabs, or queued and completed transfers for the next launch.
+- Encrypted `.7z` archives are unsupported and fail closed with an explicit
+  message.
+- Nested archives inside browsed archives stay regular files; extract them
+  first to browse inside.
+- Archive browsing and `Create Archive…` apply to local files and writable
+  local destinations only. Archive tabs are read-only, exclude deep search,
+  folder-size calculation, terminal sync, and Favorites pinning, and reopen
+  their enclosing local folder on relaunch.
+- The Operation Log, navigation history, closed-tab history, and transfer queue
+  are kept for the current app session only; quitting Portside does not save
+  them to disk.
+- Pausing a transfer cleans up the uncommitted staging file and restarts that
+  file from byte 0 on Resume rather than resuming mid-file.
+- Manual Retry excludes items whose commit outcome is uncertain and never
+  auto-dials disconnected SFTP sessions; reconnect first to retry remote jobs.
 - Mirroring is unavailable when the active tab is an SFTP folder while
   connection sharing between tabs is deferred.
 - Two-way embedded terminal sync applies to local tabs only; SFTP tabs do not
@@ -98,8 +120,8 @@ Panes with a split-divider button, and window-wide Reopen Closed Tab.
   Invalid or excessively expensive expressions stop with an editable error.
 - Search is unavailable on SFTP tabs while recursive remote search is deferred.
   Typing directly in an SFTP pane still filters its current folder.
-- Quick View on SFTP tabs is limited to regular files up to 25 MB; copy larger
-  remote files to a local folder to view them.
+- Quick View on SFTP and archive tabs is limited to regular files up to 25 MB;
+  copy larger files to a local folder to view them.
 - On drives without APFS's one-step swap (such as Mac OS Extended, exFAT,
   FAT32, NFS, and SMB), Overwrite first moves the existing item aside, so its
   name is briefly empty. If Portside crashes or the drive is unplugged at that
@@ -107,7 +129,7 @@ Panes with a split-divider button, and window-wide Reopen Closed Tab.
   does not clean them up automatically.
 </pre></body></html>
 ]]></description>
-            <enclosure url="https://github.com/iliedanila/getportside.com/releases/download/v0.9.0/Portside-0.9.0.dmg" length="7258322" type="application/octet-stream" sparkle:edSignature="T3merrWt1UUTml2EYpIVwNuWhqhtLOHw+3ybkLYS9oo5m1Y8anuIqOOgtVaWsGReCCJFsnP/K2NtSS6tLWHlDA=="/>
+            <enclosure url="https://github.com/iliedanila/getportside.com/releases/download/v0.10.0/Portside-0.10.0.dmg" length="7924724" type="application/octet-stream" sparkle:edSignature="DQpYx15bOL5tNp+7cCSH3vA4+uMC4V4mpOR3Dcb0YwvbheHDAiivZzujXojs2iTcDi4w8RspljzuMVY4pQrJBg=="/>
         </item>
     </channel>
 </rss>
