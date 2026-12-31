@@ -3,96 +3,63 @@
     <channel>
         <title>Portside</title>
         <item>
-            <title>0.10.1</title>
-            <pubDate>Thu, 31 Dec 2026 12:11:13 +0200</pubDate>
-            <sparkle:version>0.10.1</sparkle:version>
-            <sparkle:shortVersionString>0.10.1</sparkle:shortVersionString>
+            <title>0.10.2</title>
+            <pubDate>Thu, 31 Dec 2026 15:27:39 +0200</pubDate>
+            <sparkle:version>0.10.2</sparkle:version>
+            <sparkle:shortVersionString>0.10.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <description><![CDATA[<!DOCTYPE html><html><body><pre style="font-family: -apple-system; white-space: pre-wrap">
 
-Portside 0.10.1 makes everyday copying, moving and deleting more dependable,
-above all with USB sticks, SFTP servers and archives. Each pane now has its own
-switch for hidden files. This version also fixes a security problem with
-extracting archives, so we recommend it to everyone.
+Portside 0.10.2 fixes free-space display, duplicate drive labels, and Move to
+Trash safety with USB sticks, external drives, and network shares, and tightens
+how Portside opens archives with repeated or colliding names.
 
-### Security
+### USB sticks, external drives, and network shares
 
-- A specially made archive could write a file outside the folder you extract
-  it to. Portside no longer lists or extracts such entries.
+- The pane footer now shows the real free space on FAT32, exFAT, Mac OS
+  Extended (HFS+), and mounted SMB network drives instead of showing zero free
+  space.
+- When two connected drives share the same name (such as two USB sticks both
+  named `ESD-USB`), the pane volume menu, Eject entries, and Go menu now use
+  each drive's mount folder name (for example `ESD-USB` and `ESD-USB 1`), or
+  include its full path if folder names still match.
+- Move to Trash (`F8` or `⌘⌫`) now refuses to trash a mounted drive itself or a
+  folder that holds a mounted drive inside it. Files inside a USB stick or
+  external drive still move to Trash on drives that support Trash.
+- If a local or mounted network folder holds two items whose names collapse to
+  the same name under macOS Unicode rules, Portside now refuses to open that
+  folder and explains why instead of acting on the wrong item. Rename one of
+  the items in Finder or on the server to open the folder.
 
-### Panes and window
+### Archives
 
-- Every pane has a `Show hidden files` checkbox at the bottom. `⇧⌘.` switches
-  the active pane only, and Portside remembers the choice of each pane.
-- After you closed and reopened the main window, the Copy dialog could stay on
-  screen and block Portside. This no longer happens.
-- Selecting many items in a large folder, and starting to copy them, responds
-  faster.
-
-### USB sticks and other drives
-
-- You can now extract files from archives and download files from a server to
-  exFAT and FAT drives, the formats many USB sticks use. In 0.10.0 this failed.
-  Failed tries may have left hidden items on the drive, with names that start
-  with `.portside-`. Press `⇧⌘.` to see them, and check them before you delete
-  them.
-- Delete Permanently now also works for items with accented names that you have
-  just added to an exFAT drive. Before, it could fail until you ejected the
-  drive and connected it again.
-- A normal Mac disk treats names like `Masse.txt` and `Maße.txt` as the same
-  name, but many USB sticks can hold both. If you copy a folder with both names
-  from such a stick to a normal Mac disk, Portside now tells you which two files
-  clash. Before, the copy held only one of them, without a warning.
-- You can now copy locked files, your Documents folder, and read-only folders
-  with links inside. The copy keeps the same protection where the drive supports
-  it.
-- If the item you move to another drive is itself locked, or protected against
-  deletion, Portside now refuses at once. Before, it copied everything first and
-  only then reported a problem.
-- After you move items to another drive, Portside checks each item once more
-  before it removes the original.
-
-### SFTP servers
-
-- When you copy a file from your Mac to a server, Portside no longer says by
-  mistake that an untouched file has changed.
-- Overwrite now works when the server stores an accented letter in the name
-  differently from your Mac. The file keeps the name it has on the server.
-- If you closed a server connection, reconnect to the same account and choose
-  `Retry Failed` or `Retry Remaining` in the Transfers panel. Before, these
-  buttons stayed disabled. If several connections to that account are open,
-  close all but one first.
-
-### Archives, folder merges and the Transfers panel
-
-- Portside no longer closes unexpectedly when you open an archive with a file
-  or folder name that begins with a stray accent mark.
-- When you extract to a folder on your Mac or a connected drive, Portside never
-  overwrites the archive it is reading from.
-- While Portside merges two folders, it keeps checking that they are still the
-  ones you chose. If it notices that another app has replaced one, it stops and
-  tells you.
-- You can now extract a folder that has an `.rtfd` document or a simple app inside.
-  Before, this stopped at the last step and left a hidden folder behind.
-- Portside stops you from copying or moving a folder into itself, even when it
-  already holds a folder with the same name.
-- If you cancel a move that merges folders and only empty folders are left to
-  remove, `Retry Remaining` now finishes the job.
-- `Verified` appears only when Portside has really compared the files. A move that
-  only renames the items, such as one within the same volume, shows `Completed`.
+- When you open a `.tar` or `.tar.gz` archive whose files were updated in place
+  (such as with macOS `tar -u`), Portside now shows and extracts the newest
+  copy instead of the older one. If repeated non-folder entries use broken
+  non-UTF-8 filenames that cannot be told apart safely, Portside refuses the
+  archive.
+- `.zip` and `.7z` archives that list the same file or symbolic link more than
+  once are now refused instead of silently keeping only the first copy, while
+  archives that list the same folder more than once keep opening normally.
+- Across supported archive formats, archives where a file or symbolic link
+  shares a path with a folder are refused instead of silently hiding one entry.
+  Portside also refuses archives when two entries arrive with different Unicode
+  spellings for the same path; repeated folder headers whose spellings decode
+  identically on macOS still open as one folder.
 
 ### Known limitations
 
-- `Create Archive…` stops if an item to be packed has a backslash or an invisible
-  control character in its name, or if the name of an item you selected starts with
-  one letter from A to Z and a colon. Finder shows that colon as a slash, as in
-  `A/B`.
+- `Create Archive…` stops if an item to be packed has a backslash or an
+  invisible control character in its name, or if the name of an item you
+  selected starts with one letter from A to Z and a colon. Finder shows that
+  colon as a slash, as in `A/B`.
 - For safety, Portside does not open or create an archive if its contents are
   larger than about 16 MB and about 200 times the size of the archive or more.
-- A server folder does not open if one of its names uses an old text encoding,
-  or if two names differ only in how an accent is stored. Rename the file on the
-  server to open the folder.
+- A local or mounted network folder does not open if two items inside it
+  collapse to the same name under macOS Unicode rules, and an SFTP folder does
+  not open if one of its names uses an old text encoding or two names differ
+  only in how an accent is stored. Rename one of the items to open the folder.
 - You cannot copy or delete a folder on an SFTP server yet, or move it to your
   Mac. Copy or delete the files in it instead.
 - Portside cannot merge two folders with the same name on the same server. The
@@ -102,17 +69,18 @@ extracting archives, so we recommend it to everyone.
   could not remove the original, or only part of it. This can happen when you
   move a locked or protected item to a server, or when the protection is on
   something inside the item or on a folder that you merge into another one.
-- A folder with files inside cannot be copied to another folder on your Mac if a
-  special access rule forbids adding files to it. Ordinary read-only folders
+- A folder with files inside cannot be copied to another folder on your Mac if
+  a special access rule forbids adding files to it. Ordinary read-only folders
   copy fine.
-- Portside cannot open encrypted `.7z` archives. It shows a message when you try.
+- Portside cannot open encrypted `.7z` archives. It shows a message when you
+  try.
 - Portside cannot extract a symbolic link from an archive, or a folder that
   contains one, as many apps do. It shows a message when you try.
 - Nested archives inside browsed archives stay regular files; extract them
   first to browse inside.
-- You can browse and create archives on your Mac, a connected drive or a mounted
-  network drive, but not in an SFTP tab. You can extract to an SFTP server. An
-  archive can hold up to 100,000 items and about 100 GB of contents.
+- You can browse and create archives on your Mac, a connected drive or a
+  mounted network drive, but not in an SFTP tab. You can extract to an SFTP
+  server. An archive can hold up to 100,000 items and about 100 GB of contents.
 - Archive tabs are read-only. They have no deep search, folder sizes, terminal
   sync or Favorites. After you restart Portside or reopen its window, they show
   the folder that holds the archive.
@@ -133,8 +101,8 @@ extracting archives, so we recommend it to everyone.
   packages.
 - Regex matching is case-insensitive by default; inline flags can change it.
   Invalid or excessively expensive expressions stop with an editable error.
-- Search does not work in SFTP tabs yet. Typing in an SFTP pane still filters its
-  current folder.
+- Search does not work in SFTP tabs yet. Typing in an SFTP pane still filters
+  its current folder.
 - Quick View on SFTP and archive tabs is limited to regular files up to 25 MB;
   copy larger files to a local folder to view them.
 - On drives without APFS's one-step swap (such as Mac OS Extended, exFAT,
@@ -144,7 +112,7 @@ extracting archives, so we recommend it to everyone.
   does not clean them up automatically.
 </pre></body></html>
 ]]></description>
-            <enclosure url="https://github.com/iliedanila/getportside.com/releases/download/v0.10.1/Portside-0.10.1.dmg" length="8201614" type="application/octet-stream" sparkle:edSignature="34VeIhl54wfQEiXG6JesVY9NxzuBAMl4O8HhGW2Imhek3mDglTI3P5F1mylBHGEaCnUp9nGlmnz9zPasVGarCQ=="/>
+            <enclosure url="https://github.com/iliedanila/getportside.com/releases/download/v0.10.2/Portside-0.10.2.dmg" length="8218374" type="application/octet-stream" sparkle:edSignature="dYJWOuS4rE/L5CKS2AkVoDdnaqBdF2ZurooUkir2Ire9IakHXHERS7LYD9gFr94jKcOZcqWvBzeBWBnwcV7ZBg=="/>
         </item>
     </channel>
 </rss>
