@@ -3,123 +3,138 @@
     <channel>
         <title>Portside</title>
         <item>
-            <title>0.10.0</title>
-            <pubDate>Tue, 29 Dec 2026 15:31:10 +0200</pubDate>
-            <sparkle:version>0.10.0</sparkle:version>
-            <sparkle:shortVersionString>0.10.0</sparkle:shortVersionString>
+            <title>0.10.1</title>
+            <pubDate>Thu, 31 Dec 2026 12:11:13 +0200</pubDate>
+            <sparkle:version>0.10.1</sparkle:version>
+            <sparkle:shortVersionString>0.10.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <description><![CDATA[<!DOCTYPE html><html><body><pre style="font-family: -apple-system; white-space: pre-wrap">
 
-Portside 0.10.0 adds multi-file Batch Rename, exact conflict timestamps with
-Replace if Newer, per-job Pause/Resume and bounded SFTP retry, a session-only
-Operation Log, read-only archive browsing with Quick View and extraction, and
-Safe `Create Archive…` for ZIP (including optional WinZip AES-256 encryption)
-and TAR.GZ.
+Portside 0.10.1 makes everyday copying, moving and deleting more dependable,
+above all with USB sticks, SFTP servers and archives. Each pane now has its own
+switch for hidden files. This version also fixes a security problem with
+extracting archives, so we recommend it to everyone.
 
-### Multi-file Batch Rename (`F2`) and shared `⌘Z` undo
+### Security
 
-- One combinable dialog on local and SFTP panes: Marking two or more items
-  switches `F2`, `File → Batch Rename…`, the action strip `F2 Rename` button,
-  and the context menu to Batch Rename. Combine Find/Replace (with optional
-  Match Case and bounded Regex), Letter Case (`Unchanged`, `lowercase`,
-  `UPPERCASE`, `Title Case`), and Prefix/Suffix using sequential `{n}` counters
-  and `{mod}` / `{today}` date tokens in a fixed pipeline.
-- Safe previews and collision blocking: File, package, symbolic link, and other
-  non-directory extensions stay protected by default (directories are always
-  treated whole), with an explicit `Include file extensions` checkbox to opt
-  in. Proposed names validate live against the entire directory snapshot
-  (including hidden and filtered items) and hard-block confirmation on any
-  invalid name, regex error, or collision.
-- Chain ordering, cycle breaking, and shared undo: Acyclic chains rename in
-  reverse order with zero temporary files, while closed loops break through a
-  private sibling hop with truthful recovery reporting if interrupted. Batch
-  Rename shares the window's single-level `⌘Z` undo slot with Move to Trash,
-  reversing only confirmed renamed items under the never-overwrite rule.
+- A specially made archive could write a file outside the folder you extract
+  it to. Portside no longer lists or extracts such entries.
 
-### Conflict timestamps, Pause/Resume, SFTP retry, and Operation Log
+### Panes and window
 
-- Exact conflict timestamps and Replace if Newer: Transfer conflict rows now
-  display exact `yyyy-MM-dd HH:mm:ss` modification timestamps alongside a
-  **Replace if Newer** bulk button using a 2-second tolerance (failing closed
-  to Keep for within-2s, equal, older, missing-date, or non-overwritable
-  entries). SFTP uploads and same-server copies send best-effort `SETSTAT`
-  modification times before commit without failing transfers if a server
-  refuses them.
-- Per-job Pause/Resume and non-overlapping queue scheduling: Pause any queued
-  or running transfer (or archive creation) job in the Transfers panel. Pausing
-  cleans up the uncommitted staging file and restarts only that file from byte
-  0 on Resume, while letting non-overlapping queued jobs proceed ahead of it.
-- Bounded SFTP auto-retry and manual Retry: Genuine transport drops proven
-  strictly before commit retry up to three times with 1s / 2s / 4s exponential
-  backoff (never retrying commit-uncertain `RENAME`/`REMOVE`, auth, host-key,
-  permission, conflict, or SHA-256 verification errors). **Retry Failed** and
-  **Retry Remaining** rebuild fresh requests keeping original conflict choices
-  and SHA-256 settings while excluding commit-uncertain items and never
-  auto-dialing disconnected SFTP servers.
-- Session Operation Log (`⌥⌘L`): Choose `View → Operation Log` (`⌥⌘L`) to open
-  the **Log** tab inside the Transfers panel even while idle (the header pill
-  stays hidden when nothing is running). The bounded in-memory ring buffer
-  records every queued and immediate file mutation—including Batch Rename,
-  Undo, and Archive Creation—with status filters, search, and clean UTF-8 copy,
-  surviving `Clear Completed` and `⌘W` without writing to disk.
+- Every pane has a `Show hidden files` checkbox at the bottom. `⇧⌘.` switches
+  the active pane only, and Portside remembers the choice of each pane.
+- After you closed and reopened the main window, the Copy dialog could stay on
+  screen and block Portside. This no longer happens.
+- Selecting many items in a large folder, and starting to copy them, responds
+  faster.
 
-### Archive browsing, Quick View, extraction, and Safe `Create Archive…`
+### USB sticks and other drives
 
-- Read-only archive browsing: Press Return, double-click, press `⌘O`, or choose
-  `Browse Archive` on a local `.zip`, `.tar`, `.tar.gz`/`.tgz`, or `.7z` file
-  to open it in place like a read-only folder wearing cool-indigo `ARCHIVE`
-  chrome (`Open in Default App` and `Open With` remain in the context menu).
-  `..`, `⌘↑`, and breadcrumbs return to the enclosing local folder with the
-  cursor restored onto the archive file.
-- Quick View and extraction to local or SFTP: `F3` Quick View previews regular
-  archive entries up to 25 MB through an auto-cleaned temporary file. `F5`,
-  drag-out, and clipboard Paste extract files or whole folders into both local
-  and SFTP panes with single-pass `.tar.gz` / `.7z` decompression and optional
-  pre-commit SHA-256 verification. Encrypted ZIPs list filenames first and prompt
-  lazily for an in-memory-only password cleared on archive exit (never written
-  to Keychain or disk).
-- Safe `Create Archive…`: Choose `File → Create Archive…` or `Create Archive…`
-  from a local pane's item context menu to create clean cross-platform `.zip`
-  (plain or optional WinZip AES-256 encrypted) and `.tar.gz` archives into
-  `This folder` or a writable local `Other pane` in the background Transfers
-  queue. Includes live case-aware collision blocking, atomic never-overwrite
-  staging and commit, automatic exclusion of AppleDouble (`._*`, `__MACOSX`)
-  metadata, non-dereferenced symbolic link storage, upfront rejection of
-  special files (FIFOs, sockets, and devices), Pause/Resume support, and
-  sanitized Operation Log entries with zero password retention.
+- You can now extract files from archives and download files from a server to
+  exFAT and FAT drives, the formats many USB sticks use. In 0.10.0 this failed.
+  Failed tries may have left hidden items on the drive, with names that start
+  with `.portside-`. Press `⇧⌘.` to see them, and check them before you delete
+  them.
+- Delete Permanently now also works for items with accented names that you have
+  just added to an exFAT drive. Before, it could fail until you ejected the
+  drive and connected it again.
+- A normal Mac disk treats names like `Masse.txt` and `Maße.txt` as the same
+  name, but many USB sticks can hold both. If you copy a folder with both names
+  from such a stick to a normal Mac disk, Portside now tells you which two files
+  clash. Before, the copy held only one of them, without a warning.
+- You can now copy locked files, your Documents folder, and read-only folders
+  with links inside. The copy keeps the same protection where the drive supports
+  it.
+- If the item you move to another drive is itself locked, or protected against
+  deletion, Portside now refuses at once. Before, it copied everything first and
+  only then reported a problem.
+- After you move items to another drive, Portside checks each item once more
+  before it removes the original.
+
+### SFTP servers
+
+- When you copy a file from your Mac to a server, Portside no longer says by
+  mistake that an untouched file has changed.
+- Overwrite now works when the server stores an accented letter in the name
+  differently from your Mac. The file keeps the name it has on the server.
+- If you closed a server connection, reconnect to the same account and choose
+  `Retry Failed` or `Retry Remaining` in the Transfers panel. Before, these
+  buttons stayed disabled. If several connections to that account are open,
+  close all but one first.
+
+### Archives, folder merges and the Transfers panel
+
+- Portside no longer closes unexpectedly when you open an archive with a file
+  or folder name that begins with a stray accent mark.
+- When you extract to a folder on your Mac or a connected drive, Portside never
+  overwrites the archive it is reading from.
+- While Portside merges two folders, it keeps checking that they are still the
+  ones you chose. If it notices that another app has replaced one, it stops and
+  tells you.
+- You can now extract a folder that has an `.rtfd` document or a simple app inside.
+  Before, this stopped at the last step and left a hidden folder behind.
+- Portside stops you from copying or moving a folder into itself, even when it
+  already holds a folder with the same name.
+- If you cancel a move that merges folders and only empty folders are left to
+  remove, `Retry Remaining` now finishes the job.
+- `Verified` appears only when Portside has really compared the files. A move that
+  only renames the items, such as one within the same volume, shows `Completed`.
 
 ### Known limitations
 
-- Encrypted `.7z` archives are unsupported and fail closed with an explicit
-  message.
+- `Create Archive…` stops if an item to be packed has a backslash or an invisible
+  control character in its name, or if the name of an item you selected starts with
+  one letter from A to Z and a colon. Finder shows that colon as a slash, as in
+  `A/B`.
+- For safety, Portside does not open or create an archive if its contents are
+  larger than about 16 MB and about 200 times the size of the archive or more.
+- A server folder does not open if one of its names uses an old text encoding,
+  or if two names differ only in how an accent is stored. Rename the file on the
+  server to open the folder.
+- You cannot copy or delete a folder on an SFTP server yet, or move it to your
+  Mac. Copy or delete the files in it instead.
+- Portside cannot merge two folders with the same name on the same server. The
+  dialog can still offer Overwrite for the files inside, but Portside then
+  refuses that folder before it changes anything.
+- Some protection is noticed only after the copy. Portside then reports that it
+  could not remove the original, or only part of it. This can happen when you
+  move a locked or protected item to a server, or when the protection is on
+  something inside the item or on a folder that you merge into another one.
+- A folder with files inside cannot be copied to another folder on your Mac if a
+  special access rule forbids adding files to it. Ordinary read-only folders
+  copy fine.
+- Portside cannot open encrypted `.7z` archives. It shows a message when you try.
+- Portside cannot extract a symbolic link from an archive, or a folder that
+  contains one, as many apps do. It shows a message when you try.
 - Nested archives inside browsed archives stay regular files; extract them
   first to browse inside.
-- Archive browsing and `Create Archive…` apply to local files and writable
-  local destinations only. Archive tabs are read-only, exclude deep search,
-  folder-size calculation, terminal sync, and Favorites pinning, and reopen
-  their enclosing local folder on relaunch.
-- The Operation Log, navigation history, closed-tab history, and transfer queue
-  are kept for the current app session only; quitting Portside does not save
-  them to disk.
-- Pausing a transfer cleans up the uncommitted staging file and restarts that
-  file from byte 0 on Resume rather than resuming mid-file.
-- Manual Retry excludes items whose commit outcome is uncertain and never
-  auto-dials disconnected SFTP sessions; reconnect first to retry remote jobs.
-- Mirroring is unavailable when the active tab is an SFTP folder while
-  connection sharing between tabs is deferred.
+- You can browse and create archives on your Mac, a connected drive or a mounted
+  network drive, but not in an SFTP tab. You can extract to an SFTP server. An
+  archive can hold up to 100,000 items and about 100 GB of contents.
+- Archive tabs are read-only. They have no deep search, folder sizes, terminal
+  sync or Favorites. After you restart Portside or reopen its window, they show
+  the folder that holds the archive.
+- The Operation Log keeps the last 500 entries until you quit Portside. Closing
+  the main window clears successfully completed transfers from the Transfers
+  list, Back and Forward history, and closed tabs.
+- When you resume a paused transfer, Portside may start the current item again
+  from the beginning.
+- Retry can skip an item that has already arrived, or may have arrived. Look at
+  both the original and the copy yourself.
+- You cannot mirror an SFTP folder to the other pane yet.
 - Two-way embedded terminal sync applies to local tabs only; SFTP tabs do not
   auto-sync with the local shell.
-- `Edit in &lt;App&gt;` (`F4`) and `Open in &lt;App&gt;` (`⌥⌘T`) apply to local files and
-  folders only; remote SFTP items are not opened directly in external local
-  apps.
+- `Edit in &lt;App&gt;` (`F4`) and `Open in &lt;App&gt;` (`⌥⌘T`) do not work in SFTP or
+  archive tabs.
 - Search matches filenames only, returns the first 200 matches, and stays on
   its starting volume. It does not follow symbolic links or descend into
   packages.
 - Regex matching is case-insensitive by default; inline flags can change it.
   Invalid or excessively expensive expressions stop with an editable error.
-- Search is unavailable on SFTP tabs while recursive remote search is deferred.
-  Typing directly in an SFTP pane still filters its current folder.
+- Search does not work in SFTP tabs yet. Typing in an SFTP pane still filters its
+  current folder.
 - Quick View on SFTP and archive tabs is limited to regular files up to 25 MB;
   copy larger files to a local folder to view them.
 - On drives without APFS's one-step swap (such as Mac OS Extended, exFAT,
@@ -129,7 +144,7 @@ and TAR.GZ.
   does not clean them up automatically.
 </pre></body></html>
 ]]></description>
-            <enclosure url="https://github.com/iliedanila/getportside.com/releases/download/v0.10.0/Portside-0.10.0.dmg" length="7924724" type="application/octet-stream" sparkle:edSignature="DQpYx15bOL5tNp+7cCSH3vA4+uMC4V4mpOR3Dcb0YwvbheHDAiivZzujXojs2iTcDi4w8RspljzuMVY4pQrJBg=="/>
+            <enclosure url="https://github.com/iliedanila/getportside.com/releases/download/v0.10.1/Portside-0.10.1.dmg" length="8201614" type="application/octet-stream" sparkle:edSignature="34VeIhl54wfQEiXG6JesVY9NxzuBAMl4O8HhGW2Imhek3mDglTI3P5F1mylBHGEaCnUp9nGlmnz9zPasVGarCQ=="/>
         </item>
     </channel>
 </rss>
