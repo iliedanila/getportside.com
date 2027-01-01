@@ -3,53 +3,125 @@
     <channel>
         <title>Portside</title>
         <item>
-            <title>0.10.2</title>
-            <pubDate>Thu, 31 Dec 2026 15:27:39 +0200</pubDate>
-            <sparkle:version>0.10.2</sparkle:version>
-            <sparkle:shortVersionString>0.10.2</sparkle:shortVersionString>
+            <title>0.11.0</title>
+            <pubDate>Sat, 02 Jan 2027 01:20:54 +0200</pubDate>
+            <sparkle:version>0.11.0</sparkle:version>
+            <sparkle:shortVersionString>0.11.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <description><![CDATA[<!DOCTYPE html><html><body><pre style="font-family: -apple-system; white-space: pre-wrap">
 
-Portside 0.10.2 fixes free-space display, duplicate drive labels, and Move to
-Trash safety with USB sticks, external drives, and network shares, and tightens
-how Portside opens archives with repeated or colliding names.
+Portside 0.11.0 adds Compare Folders so you can inspect two folders side by
+side and copy chosen differences through the usual Copy confirmation, speeds up
+SFTP transfers and background file work, and tightens archive, SFTP, and
+saved-settings safety.
 
-### USB sticks, external drives, and network shares
+### Compare Folders (`⌘=`)
 
-- The pane footer now shows the real free space on FAT32, exFAT, Mac OS
-  Extended (HFS+), and mounted SMB network drives instead of showing zero free
-  space.
-- When two connected drives share the same name (such as two USB sticks both
-  named `ESD-USB`), the pane volume menu, Eject entries, and Go menu now use
-  each drive's mount folder name (for example `ESD-USB` and `ESD-USB 1`), or
-  include its full path if folder names still match.
-- Move to Trash (`F8` or `⌘⌫`) now refuses to trash a mounted drive itself or a
-  folder that holds a mounted drive inside it. Files inside a USB stick or
-  external drive still move to Trash on drives that support Trash.
-- If a local or mounted network folder holds two items whose names collapse to
-  the same name under macOS Unicode rules, Portside now refuses to open that
-  folder and explains why instead of acting on the wrong item. Rename one of
-  the items in Finder or on the server to open the folder.
+- Choose `Navigate → Compare Folders` (`⌘=`), or click the third circular
+  button on the center divider, below Mirror and Swap, to compare the two
+  loaded folders in the left and right panes.
+- Portside compares matching subfolders and lists items on one side only, files
+  whose sizes or modification dates differ (with a two-second tolerance), names
+  that are a different kind on each side, and items that could not be compared.
+  Matching files are counted under the list rather than shown, and a waiting
+  card counts folders read with a `Cancel` button.
+- Filter results by `All`, `Only Left`, `Only Right`, `Different`, or
+  `Not Compared`, toggle `Include hidden files` (pre-checked when either pane
+  shows hidden files), and press `Compare Again` to refresh the snapshot. The
+  detail line under the list shows the selected item's full path and explains
+  why it differs, including exact byte sizes whenever sizes differ.
+- Tick one-sided items or differing files by clicking their checkboxes,
+  pressing `Space` to tick and move down, or using the header checkbox for
+  every eligible row shown, then click `Copy to Left` or `Copy to Right` to
+  send them through the usual Copy confirmation dialog.
+- Files that still match what the comparison found open pre-set to Overwrite
+  when the destination allows replacing them; files that changed or appeared
+  since the comparison open on Keep with an explanation, and items that
+  vanished or cannot be written are left out and reported (naming up to three
+  and counting any others). Cancelling returns to the sheet with your ticks
+  intact; confirming queues the copy and labels sent rows as `Sent to left` or
+  `Sent to right`.
 
-### Archives
+### Faster SFTP transfers and smoother interface
 
-- When you open a `.tar` or `.tar.gz` archive whose files were updated in place
-  (such as with macOS `tar -u`), Portside now shows and extracts the newest
-  copy instead of the older one. If repeated non-folder entries use broken
-  non-UTF-8 filenames that cannot be told apart safely, Portside refuses the
-  archive.
-- `.zip` and `.7z` archives that list the same file or symbolic link more than
-  once are now refused instead of silently keeping only the first copy, while
-  archives that list the same folder more than once keep opening normally.
-- Across supported archive formats, archives where a file or symbolic link
-  shares a path with a folder are refused instead of silently hiding one entry.
-  Portside also refuses archives when two entries arrive with different Unicode
-  spellings for the same path; repeated folder headers whose spellings decode
-  identically on macOS still open as one folder.
+- SFTP downloads, uploads, remote Quick View previews, and same-server file
+  copies now pipeline multiple requests in flight instead of waiting for one
+  chunk at a time, improving throughput on higher-latency connections.
+- Local disk, mounted network, archive, and preview file work now runs on
+  dedicated background queues so scrolling, navigation, and tab switching stay
+  responsive while transfers or archive reads run.
+- Transfer progress updates no longer redraw the file panes on every chunk, and
+  large conflict lists, Batch Rename previews, and Compare Folders lists load
+  rows lazily so big batches stay responsive.
+
+### Security
+
+- Archive safety limits now count every entry in an archive before filtering
+  out rejected or skipped paths, and skipping entries uses bounded, cancellable
+  reads. Archive passphrases are wiped from memory once you close or leave an
+  unlocked archive (and any active extraction finishes) or when an
+  archive-creation job ends, and `Create Archive…` no longer changes
+  process-wide permission defaults while determining default permissions for
+  the new archive.
+- SFTP uploads and copies strip special permission bits (such as setuid,
+  setgid, and sticky bits) before setting permissions, and create private
+  file-staging folders, staging marker files, and temporary copies as
+  owner-only.
+- If your saved SSH known-hosts or Favorites file cannot be read, is damaged,
+  or comes from a different Portside storage version, Portside now refuses to
+  overwrite it instead of clearing your saved entries.
+
+### Reliability, terminal, and keyboard fixes
+
+- SFTP connections now use shorter keepalives to detect stalled or dropped
+  servers within about a minute instead of waiting hours, close timed-out
+  sessions cleanly for recovery, allow read-only SFTP lookups and SHA-256
+  verification readbacks to cancel promptly, and handle IPv6 server addresses
+  properly.
+- Remote SFTP and archive Quick View now recover cleanly if macOS clears
+  temporary folders while Portside is running, and fail safely if a temporary
+  folder is replaced unexpectedly.
+- Two-way embedded terminal sync now ignores automated terminal query responses
+  from prompts such as Fish, Starship, Powerlevel10k, and Oh My Zsh, and resets
+  prompt tracking cleanly after `Ctrl-C` or after an interactive command exits.
+- In `Go to Folder…`, `⇧Tab` always moves focus backward, and `Tab` no longer
+  traps keyboard or VoiceOver focus when no folder completions match. Dialog
+  fields now regain focus when a submission reports an error, and Escape
+  dismisses finished transfer and Batch Rename report cards.
+- Open sheets (including the License sheet) now block clicks, shortcuts, and
+  background tooltips in the panes behind them; the Transfers overlay blocks
+  background clicks and tooltips in the panes behind it; and tooltips and
+  divider cursors recover cleanly after sheets close.
+- Rapid `Pause` and `Resume` clicks in the Transfers panel now keep your latest
+  choice in order, and SHA-256 verified transfers report accurate transferred
+  and verified byte counts across failures, retries, and cancellations.
+- Local folder watching tracks renamed folders more reliably, and cancelling a
+  network-drive mount cleans up safely.
 
 ### Known limitations
 
+- `Compare Folders` (`⌘=`) works between two different loaded folders on your
+  Mac, connected drives, or mounted network drives, not in SFTP or archive tabs
+  yet.
+- `Compare Folders` judges two regular files to be the same when their sizes
+  match and their modification dates are within two seconds; it does not read
+  file contents, so files with matching sizes and timestamps can still differ
+  on disk. The result is a frozen snapshot until you press `Compare Again` or
+  change `Include hidden files`.
+- When both sides hold a symbolic link, macOS package, special item, or a file
+  pair whose missing size or date leaves a match undetermined, Portside does
+  not open or compare them; neither those `Not Compared` rows (including
+  unreadable subfolders and name clashes) nor rows where a name is a different
+  kind on each side can be ticked to copy from the sheet (one-sided items can
+  still be ticked to copy). Copying from `Compare Folders` only copies — it
+  never moves items or deletes extra items on the other side — and refuses to
+  copy into a compared folder that cannot receive new items or lies inside the
+  other compared folder.
+- When two drives treat different spellings of a file (such as `Readme.md` and
+  `README.md`) as one pair on one drive and two separate names on the other,
+  `Compare Folders` only lets you copy toward the side where it replaces its
+  twin.
 - `Create Archive…` stops if an item to be packed has a backslash or an
   invisible control character in its name, or if the name of an item you
   selected starts with one letter from A to Z and a colon. Finder shows that
@@ -112,7 +184,7 @@ how Portside opens archives with repeated or colliding names.
   does not clean them up automatically.
 </pre></body></html>
 ]]></description>
-            <enclosure url="https://github.com/iliedanila/getportside.com/releases/download/v0.10.2/Portside-0.10.2.dmg" length="8218374" type="application/octet-stream" sparkle:edSignature="dYJWOuS4rE/L5CKS2AkVoDdnaqBdF2ZurooUkir2Ire9IakHXHERS7LYD9gFr94jKcOZcqWvBzeBWBnwcV7ZBg=="/>
+            <enclosure url="https://github.com/iliedanila/getportside.com/releases/download/v0.11.0/Portside-0.11.0.dmg" length="8771300" type="application/octet-stream" sparkle:edSignature="5KL4kKEnpVHWNCqjMYNemPSFAW4UIxJp6PQcUOpUaHGqIjm3IOnATtw5aNi11B9tAF4JKbJGdSEPAQVhA5EXBQ=="/>
         </item>
     </channel>
 </rss>
