@@ -30,7 +30,7 @@
     <a href="#terminal">Terminal</a>
     <a href="#keyboard">Keyboard</a>
     <a href="#faq">FAQ</a>
-    <button class="topnav-btn" type="button" data-analytics-download="nav" data-analytics-version="0.8.4">Download</button>
+    <button class="topnav-btn" type="button" data-analytics-download="nav" data-analytics-version="0.11.0">Download</button>
     <a href="#pricing">Pricing</a>
   </nav>
 </header>
@@ -48,7 +48,7 @@
       engine that never overwrites anything you didn’t confirm.
     </p>
     <div class="hero-ctas">
-      <button class="btn btn--gold" type="button" data-analytics-download="hero" data-analytics-version="0.8.4">Download free trial</button>
+      <button class="btn btn--gold" type="button" data-analytics-download="hero" data-analytics-version="0.11.0">Download free trial</button>
       <a class="btn btn--ghost" href="#pricing">€14 EUR once — see pricing</a>
     </div>
     <noscript><p class="hero-noscript">JavaScript is required to verify and start the Portside installer download.</p></noscript>
@@ -75,10 +75,10 @@
 
       <div class="showcase-stage">
         <figure class="showcase-frame showcase-frame--light">
-          <img src="assets/portside-light.png" width="2560" height="1600" alt="Portside in Light theme showing neutral macOS gray panes, blue active focus, a center mirror-folder button between the panes, an amber-badged SFTP server, inset pill tabs, header Help button, command bar, and F-key keycaps">
+          <img src="assets/portside-light.png" width="2560" height="1600" fetchpriority="high" alt="Portside in Light theme showing neutral macOS gray panes, blue active focus, Back and Forward history arrows, center Mirror, Swap, and Compare Folders buttons between the panes, an amber-badged SFTP server, inset pill tabs, per-pane Show hidden files toggles, header Help button, command bar, and F2 through F8 keycaps">
         </figure>
         <figure class="showcase-frame showcase-frame--dark">
-          <img src="assets/portside-dark.png" width="2560" height="1600" alt="Portside in Dark theme showing dark ocean slate panes, a local folder beside an amber-badged SFTP server with the center mirror-folder button between them, inset pill tabs, header Help button, command bar, and F-key keycaps">
+          <img src="assets/portside-dark.png" width="2560" height="1600" fetchpriority="low" alt="Portside in Dark theme showing dark ocean slate panes, a local folder beside an amber-badged SFTP server, Back and Forward history arrows, center Mirror, Swap, and Compare Folders buttons between the panes, inset pill tabs, per-pane Show hidden files toggles, header Help button, command bar, and F2 through F8 keycaps">
         </figure>
       </div>
     </div>
@@ -102,13 +102,13 @@
     <div class="grid">
       <div class="card">
         <span class="glyph">dual-pane</span>
-        <h3>Two panes, search, and tabs</h3>
-        <p>Each side keeps its own tabs, sort, and path, with Space to mark items and ⌘F to search subfolders by name, wildcards (*, ?), or regex. Quit mid-work; Portside reopens as you left it.</p>
+        <h3>Two panes, tabs, and history</h3>
+        <p>Each side keeps its own tabs, Back/Forward history, sort, and ⌘F search across subfolders by name, wildcards (*, ?), or regex. Mirror (⌘E), swap panes (⌘U), or reopen a closed tab (⇧⌘T) — and quit mid-work without losing your folders.</p>
       </div>
       <div class="card">
         <span class="glyph">login-shell</span>
         <h3>A terminal below deck</h3>
-        <p>Not a command palette: a real login shell in a real PTY per tab. Start a dev server, run a build, hold an ssh session — and let it follow your active pane while idle at the prompt.</p>
+        <p>Not a command palette: a real login shell in a real PTY per tab. Start a dev server, run a build, hold an ssh session — and let local tabs and idle shells stay in sync in both directions, whether you click a folder or run cd.</p>
       </div>
       <div class="card">
         <span class="glyph">sftp + smb</span>
@@ -116,19 +116,34 @@
         <p>Connect over SFTP with a password or per-Mac Portside Key to browse, Quick View, transfer files both ways, and upload local folders — or connect to SMB shares via Mount Network Drive.</p>
       </div>
       <div class="card">
-        <span class="glyph">stage + merge</span>
-        <h3>Staged transfers &amp; conflict choices</h3>
-        <p>Transfers stage under a hidden name and commit only once complete. Every collision asks per item — Keep, Keep Both, or Overwrite — and same-storage folders merge instead of clobbering.</p>
+        <span class="glyph">queue + verify</span>
+        <h3>Background transfers &amp; verification</h3>
+        <p>Copy and Move queue in the background with pause, resume, optional SHA-256 verification, and a session operation log (⌥⌘L). Transfers stage under a hidden name and ask per conflict — Keep, Keep Both, Overwrite, or Replace if Newer.</p>
+      </div>
+      <div class="card">
+        <span class="glyph">compare</span>
+        <h3>Compare folders &amp; copy differences</h3>
+        <p>Compare two folders on your Mac or mounted drives side by side (⌘=) across matching subfolders to spot missing or changed items, then tick what you want and send it through the usual Copy confirmation.</p>
+      </div>
+      <div class="card">
+        <span class="glyph">archives</span>
+        <h3>Browse &amp; create archives</h3>
+        <p>Open local .zip, .tar, .tar.gz, and .7z archives in place like read-only folders to Quick View or extract items, or create .zip (with optional AES-256 encryption) and .tar.gz archives directly.</p>
+      </div>
+      <div class="card">
+        <span class="glyph">batch rename</span>
+        <h3>Multi-file Batch Rename</h3>
+        <p>Mark two or more items and press F2 to combine find and replace (including regex), letter case, counters, and dates. Live previews protect extensions by default, block collisions, and undo with ⌘Z.</p>
       </div>
       <div class="card">
         <span class="glyph">undo</span>
         <h3>Deletion keeps receipts</h3>
-        <p>F8 moves local items to the Trash with ⌘Z undo. Permanent deletion exists as its own explicit command, never a silent fallback.</p>
+        <p>F8 moves local items to the Trash with ⌘Z undo, shared with Batch Rename. Permanent deletion (⌥F8) stays its own explicit command, never a silent fallback.</p>
       </div>
       <div class="card">
         <span class="glyph">native</span>
         <h3>Mac-native to the last detail</h3>
-        <p>SwiftUI and AppKit, light and dark, Quick Look previews, Favorites, volume eject, free space in the footer. No Electron anywhere aboard.</p>
+        <p>SwiftUI and AppKit, light and dark, Quick Look (F3), your chosen external editor (F4) and terminal (⌥⌘T), Finder-compatible copy and paste, Favorites, volume eject, and free space in the footer. No Electron anywhere aboard.</p>
       </div>
     </div>
   </div>
@@ -142,8 +157,9 @@
     <p class="lede">
       Expand the bar at the bottom of the window and you’re in your login shell —
       not a sandboxed imitation. Processes run, servers serve, ssh holds.
-      Change folders in the pane and the shell walks with you; ⌘-click a link
-      in the output and it opens in your browser.
+      Change folders in a local pane and an idle shell walks with you — run cd
+      in the shell and the pane follows right back; ⌘-click a link in the output
+      and it opens in your browser.
     </p>
     <div class="termwin" role="img" aria-label="Portside's terminal panel running a dev server and an ssh session">
       <div class="termwin-bar" aria-hidden="true">
@@ -196,19 +212,22 @@
     <p class="lede">The classic commander keys, honoured — and the Mac ones beside them.</p>
 
     <div class="keys">
+      <div class="keyrow"><span class="keycap">F2</span> Rename / Batch Rename</div>
+      <div class="keyrow"><span class="keycap">F3</span> Quick View</div>
+      <div class="keyrow"><span class="keycap">F4</span> Edit in External Editor</div>
       <div class="keyrow"><span class="keycap">F5</span> Copy</div>
       <div class="keyrow"><span class="keycap">F6</span> Move</div>
       <div class="keyrow"><span class="keycap">F7</span> New Folder</div>
       <div class="keyrow"><span class="keycap">F8</span> Move to Trash</div>
       <div class="keyrow"><span class="keycap">⌥F8</span> Delete Permanently</div>
-      <div class="keyrow"><span class="keycap">F2</span> Rename</div>
-      <div class="keyrow"><span class="keycap">⌘Z</span> Undo Move to Trash</div>
-      <div class="keyrow"><span class="keycap">⇧⌘H</span> Home</div>
+      <div class="keyrow"><span class="keycap">⌘Z</span> Undo Trash / Rename</div>
+      <div class="keyrow"><span class="keycap">⌘=</span> Compare Folders</div>
+      <div class="keyrow"><span class="keycap">⌘U</span> Swap Panes</div>
+      <div class="keyrow"><span class="keycap">⌥⌘L</span> Operation Log</div>
       <div class="keyrow"><span class="keycap">⇧⌘G</span> Go to Folder</div>
       <div class="keyrow"><span class="keycap">⌘L</span> Edit Path</div>
-      <div class="keyrow"><span class="keycap">⌥⌘C</span> Copy Path</div>
       <div class="keyrow"><span class="keycap">⇧⌘.</span> Hidden Files</div>
-      <div class="keyrow"><span class="keycap">⇧⌘I</span> Invert Selection</div>
+      <div class="keyrow"><span class="keycap">⌃`</span> Toggle Terminal</div>
     </div>
 
     <p class="keys-note">The full roster lives in the app — press <span class="keycap">⇧⌘/</span></p>
@@ -231,7 +250,7 @@
         <li>14-day refunds, no interrogation</li>
       </ul>
       <a class="btn btn--gold ph-no-capture" href="https://buy.stripe.com/7sY5kF6JW1qi9bL4ARfrW00" data-analytics-buy="pricing">Buy Portside — €14</a>
-      <p class="price-trial">or <button class="link-btn" type="button" data-analytics-download="pricing" data-analytics-version="0.8.4">download the free 7-day trial</button></p>
+      <p class="price-trial">or <button class="link-btn" type="button" data-analytics-download="pricing" data-analytics-version="0.11.0">download the free 7-day trial</button></p>
       <p class="price-checkout">Checkout is processed by Stripe as merchant of record — card, Apple&nbsp;Pay, Google&nbsp;Pay, or Link, with VAT, sales tax, and receipts handled.</p>
     </div>
 
